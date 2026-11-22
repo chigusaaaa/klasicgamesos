@@ -5,3 +5,8 @@ license*.txt
 keygen.py
 .env
 "@ | Out-File -Encoding utf8 .gitignore
+__pycache__/
+*.pyc
+.license
+keygen.py
+.vscode/

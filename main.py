@@ -58,17 +58,25 @@ def verifikasi_lisensi():
         except Exception:
             pass
         print("\n[+] Aktivasi berhasil! Selamat bermain.")
+        return True
     else:
         print("\n[!] Kode lisensi tidak valid! Silakan hubungi penjual.")
         sys.exit(1)
 
 
 def baca_langkah(b):
+    """Baca langkah player: baris, kolom, dan huruf (S atau O)."""
     while True:
-        teks = input("Langkah kamu (baris kolom, contoh: 0 1): ").split()
-        if len(teks) != 2 or not all(t.isdigit() for t in teks):
-            print("Format salah. Contoh: 0 1")
+        teks = input("Langkah kamu (baris kolom huruf, contoh: 0 1 S): ").split()
+        if len(teks) != 3 or not teks[0].isdigit() or not teks[1].isdigit():
+            print("Format salah. Contoh: 0 1 S  (huruf: S atau O)")
             continue
+
+        huruf = teks[2].upper()
+        if huruf not in ("S", "O"):
+            print("Huruf harus S atau O.")
+            continue
+
         r, c = int(teks[0]), int(teks[1])
         if not b.in_bounds(r, c):
             print("Di luar papan.")
@@ -76,7 +84,13 @@ def baca_langkah(b):
         if b.grid[r][c] != " ":
             print("Sel sudah terisi.")
             continue
-        return r, c
+
+        emoji = cpu_move.S if huruf == "S" else cpu_move.O
+        return r, c, emoji
+
+
+def nama_huruf(emoji):
+    return "S" if emoji == cpu_move.S else "O"
 
 
 def main():
@@ -90,15 +104,20 @@ def main():
         s = gs.ambil_status()
         print()
         print(b.render())
+        print("Keterangan: ❌ = S, ⭕ = O")
         print(f"Skor: Player {s['skor_player']} - {s['skor_cpu']} CPU | Giliran: {s['giliran']}")
 
         if gs.giliran == 0:
-            r, c = baca_langkah(b)
-            poin = b.place(r, c, cpu_move.PLAYER)
-        else:
-            r, c, emoji, _ = cpu_move.pilih_langkah_cpu(b.grid)
+            r, c, emoji = baca_langkah(b)
             poin = b.place(r, c, emoji)
-            print(f"CPU jalan di {r} {c}")
+            print(f"Kamu taruh {nama_huruf(emoji)} di {r} {c}")
+        else:
+            langkah = cpu_move.pilih_langkah_cpu(b.grid)
+            if langkah is None:
+                break
+            r, c, emoji, _ = langkah
+            poin = b.place(r, c, emoji)
+            print(f"CPU taruh {nama_huruf(emoji)} di {r} {c}")
 
         if poin > 0:
             print(f"+{poin} poin! Jalan lagi.")
