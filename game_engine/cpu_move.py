@@ -2,7 +2,6 @@ import random
 
 S = "𝐒"
 O = "⭕"
-PLAYER = 𝐒  # alias lama, biar import di board.py nggak error
 
 def hitung_sos(papan, baris, kolom, emoji):
     ukuran = len(papan)
