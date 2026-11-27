@@ -104,7 +104,7 @@ def main():
         s = gs.ambil_status()
         print()
         print(b.render())
-        print("Keterangan: ❌ = S, ⭕ = O")
+        print("Keterangan: 𝐒 = S, ⭕ = O")
         print(f"Skor: Player {s['skor_player']} - {s['skor_cpu']} CPU | Giliran: {s['giliran']}")
 
         if gs.giliran == 0:
