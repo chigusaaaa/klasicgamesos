@@ -54,7 +54,8 @@ class Board:
         return self.count_sos(r, c)
 
     def render(self):
+        tampil = {S: "S", O: "O", " ": "·"}
         lines = ["    " + "   ".join(str(i) for i in range(self.size))]
         for i, row in enumerate(self.grid):
-            lines.append(f"{i}   " + "  ".join(c if c != " " else "·" for c in row))
+            lines.append(f"{i}   " + "   ".join(tampil.get(c, c) for c in row))
         return "\n".join(lines)

@@ -65,29 +65,21 @@ def verifikasi_lisensi():
 
 
 def baca_langkah(b):
-    """Baca langkah player: baris, kolom, dan huruf (S atau O)."""
     while True:
-        teks = input("Langkah kamu (baris kolom huruf, contoh: 0 1 S): ").split()
-        if len(teks) != 3 or not teks[0].isdigit() or not teks[1].isdigit():
-            print("Format salah. Contoh: 0 1 S  (huruf: S atau O)")
-            continue
-
-        huruf = teks[2].upper()
-        if huruf not in ("S", "O"):
-            print("Huruf harus S atau O.")
-            continue
-
-        r, c = int(teks[0]), int(teks[1])
-        if not b.in_bounds(r, c):
-            print("Di luar papan.")
-            continue
-        if b.grid[r][c] != " ":
-            print("Sel sudah terisi.")
-            continue
-
-        emoji = cpu_move.S if huruf == "S" else cpu_move.O
-        return r, c, emoji
-
+        try:
+            teks = input("Langkah kamu (baris kolom huruf, contoh: 0 1 S): ").split()
+            r, c, huruf = int(teks[0]), int(teks[1]), teks[2].upper()
+            if len(teks) != 3 or huruf not in ("S", "O"):
+                raise ValueError
+            if not b.in_bounds(r, c):
+                print("Di luar papan.")
+                continue
+            if b.grid[r][c] != " ":
+                print("Sel sudah terisi.")
+                continue
+            return r, c, (cpu_move.S if huruf == "S" else cpu_move.O)
+        except (ValueError, IndexError):
+            print("Salah format kocag, formatnya: baris kolom huruf, contoh: 0 1 S")
 
 def nama_huruf(emoji):
     return "S" if emoji == cpu_move.S else "O"
