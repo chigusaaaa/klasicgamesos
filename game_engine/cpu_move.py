@@ -1,62 +1,71 @@
 import random
+from board import Board, S, O
 
-S = "𝐒"
-O = "⭕"
+# Peluang CPU mengambil langkah SOS dalam persen (0 = acak penuh, 100 = selalu serang)
+PELUANG_SERANG = 50
 
+# Mengecek apakah koordinat (r, c) berada di dalam batas papan
+def _in_bounds(papan, r, c):
+    return 0 <= r < len(papan) and 0 <= c < len(papan[r])
+
+# Menghitung jumlah pola SOS yang terbentuk jika simbol ditaruh di sel kosong (baris, kolom)
 def hitung_sos(papan, baris, kolom, emoji):
-    ukuran = len(papan)
-    papan[baris][kolom] = emoji
+    if len(papan) == 0 or not _in_bounds(papan, baris, kolom):
+        return 0
+    if papan[baris][kolom] != " " or emoji not in (S, O):
+        return 0
+
     jumlah_sos = 0
 
-    arah = [
-        (-1, 0), (1, 0), (0, -1), (0, 1),
-        (-1, -1), (1, 1), (-1, 1), (1, -1)
-    ]
-
-    if emoji == "𝐒":
-        for dr, dc in arah:
-            r1, c1 = baris + dr, kolom + dc
-            r2, c2 = baris + 2 * dr, kolom + 2 * dc
-            if 0 <= r1 < ukuran and 0 <= c1 < ukuran and 0 <= r2 < ukuran and 0 <= c2 < ukuran:
-                if papan[r1][c1] == "⭕" and papan[r2][c2] == "𝐒":
+    if emoji == S:
+        for dr, dc in Board.UJUNG:
+            r1 = baris + dr
+            c1 = kolom + dc
+            r2 = baris + 2 * dr
+            c2 = kolom + 2 * dc
+            if _in_bounds(papan, r1, c1) and _in_bounds(papan, r2, c2):
+                if papan[r1][c1] == O and papan[r2][c2] == S:
                     jumlah_sos += 1
 
-    elif emoji == "⭕":
-        pasangan_arah = [
-            ((-1, 0), (1, 0)), ((0, -1), (0, 1)),
-            ((-1, -1), (1, 1)), ((-1, 1), (1, -1))
-        ]
-        for (dr1, dc1), (dr2, dc2) in pasangan_arah:
-            r1, c1 = baris + dr1, kolom + dc1
-            r2, c2 = baris + dr2, kolom + dc2
-            if 0 <= r1 < ukuran and 0 <= c1 < ukuran and 0 <= r2 < ukuran and 0 <= c2 < ukuran:
-                if papan[r1][c1] == "𝐒" and papan[r2][c2] == "𝐒":
+    elif emoji == O:
+        for dr, dc in Board.TENGAH:
+            r1 = baris - dr
+            c1 = kolom - dc
+            r2 = baris + dr
+            c2 = kolom + dc
+            if _in_bounds(papan, r1, c1) and _in_bounds(papan, r2, c2):
+                if papan[r1][c1] == S and papan[r2][c2] == S:
                     jumlah_sos += 1
 
-    papan[baris][kolom] = " "
     return jumlah_sos
 
-
+# Menentukan langkah CPU pada mode mudah (acak dan sesekali mengambil peluang SOS)
 def pilih_langkah_cpu(papan):
-    ukuran = len(papan)
-    sel_kosong = []
+    if len(papan) == 0:
+        return None
 
-    for r in range(ukuran):
-        for c in range(ukuran):
+    sel_kosong = []
+    for r in range(len(papan)):
+        for c in range(len(papan[r])):
             if papan[r][c] == " ":
                 sel_kosong.append((r, c))
 
-    if not sel_kosong:
+    if len(sel_kosong) == 0:
         return None
 
-    # Prioritas 1: ATTACK (Cari poin dari pola 𝐒-⭕-𝐒)
-    for r, c in sel_kosong:
-        for emoji in ["𝐒", "⭕"]:
-            sos_terbentuk = hitung_sos(papan, r, c, emoji)
-            if sos_terbentuk > 0:
-                return r, c, emoji, sos_terbentuk
+    # Mode mudah: tanpa defense, dan hanya sesekali mengambil peluang SOS
+    if random.randint(1, 100) <= PELUANG_SERANG:
+        kandidat_sos = []
+        for r, c in sel_kosong:
+            for emoji in (S, O):
+                skor = hitung_sos(papan, r, c, emoji)
+                if skor > 0:
+                    kandidat_sos.append((r, c, emoji, skor))
 
-    # Prioritas 2: RANDOM jika tidak ada peluang SOS
+        if len(kandidat_sos) > 0:
+            return random.choice(kandidat_sos)
+
     r, c = random.choice(sel_kosong)
-    emoji = random.choice(["𝐒", "⭕"])
-    return r, c, emoji, 0
+    emoji = random.choice((S, O))
+    skor = hitung_sos(papan, r, c, emoji)
+    return r, c, emoji, skor
