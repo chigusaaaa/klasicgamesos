@@ -1,5 +1,5 @@
 import random
-from board import Board, S, O
+from game_engine.board import Board, S, O
 
 # Peluang CPU mengambil langkah SOS dalam persen (0 = acak penuh, 100 = selalu serang)
 PELUANG_SERANG = 50

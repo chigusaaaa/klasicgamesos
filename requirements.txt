@@ -1,0 +1,11 @@
+# Cara setup & install di laptop tim (setelah git clone / git pull):
+# 1. Buat venv        : python -m venv venv
+# 2. Aktifkan venv    : .\venv\Scripts\Activate.ps1   (CMD: venv\Scripts\activate.bat | Mac/Linux: source venv/bin/activate)
+# 3. Install paket    : pip install -r requirements.txt
+# 4. Migrasi database : python manage.py migrate
+# 5. Jalankan Django  : python manage.py runserver
+
+asgiref==3.13.0
+Django==6.1.4
+sqlparse==0.6.1
+tzdata==2026.6
