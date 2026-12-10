@@ -4,7 +4,7 @@ BOARD_SIZES = {
     "7x7": 7,
     "12x12": 12
 }
-DEFAULT_SIZE = 3
+DEFAULT_SIZE = 0
 
 S = "𝐒"
 O = "⭕"

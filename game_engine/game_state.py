@@ -1,72 +1,85 @@
-# DATA PEMAIN
-pemain = ["Player", "CPU"]
+class GameState:
+    PEMAIN = ["Player", "CPU"]
 
-# GILIRAN
-giliran = 0
+    def __init__(
+        self,
+        ukuran_papan=DEFAULT_SIZE,
+        giliran=0,
+        skor_player=0,
+        skor_cpu=0,
+        status=True,
+        jumlah_langkah=0,
+        pemenang="",
+    ):
+        self.ukuran_papan = ukuran_papan
+        self.giliran = giliran
+        self.skor_player = skor_player
+        self.skor_cpu = skor_cpu
+        self.status = status
+        self.jumlah_langkah = jumlah_langkah
+        self.pemenang = pemenang
 
-# SKOR
-skor_player = 0
-skor_cpu = 0
+    def proses_giliran(self, jumlah_sos):
+        if not self.status:
+            return
 
-# STATUS
-status = "berlangsung"
-
-# JUMLAH LANGKAH
-jumlah_langkah = 0
-
-# PEMENANG
-pemenang = ""
-
-# UKURAN PAPAN
-ukuran_papan = 3
-
-def proses_giliran(jumlah_sos):
-    global giliran, skor_player, skor_cpu
-    global jumlah_langkah, status, pemenang
-    if status != "berlangsung":
-        return
-    # Pastikan poin dari langkah terakhir dihitung
-    if giliran == 0:
-        skor_player = skor_player + jumlah_sos
-    else:
-        skor_cpu = skor_cpu + jumlah_sos
-        
-    jumlah_langkah = jumlah_langkah + 1     # Tambahkan jumlah langkah setelah skor dihitung
-    
-    # Jika papan sudah penuh, tentukan pemenang
-    if jumlah_langkah >= ukuran_papan * ukuran_papan:
-        status = "selesai"
-        if skor_player > skor_cpu:
-            pemenang = "Player"
-        elif skor_cpu > skor_player:
-            pemenang = "CPU"
+        if self.giliran == 0:
+            self.skor_player += jumlah_sos
         else:
-            pemenang = "Seri"
-        return
-    
-    # Jika tidak mendapat SOS, ganti giliran
-    if jumlah_sos == 0:
-        if giliran == 0:
-            giliran = 1
-        else:
-            giliran = 0
-            
-def ambil_status():
-    return {
-        "giliran": pemain[giliran],
-        "skor_player": skor_player,
-        "skor_cpu": skor_cpu,
-        "jumlah_langkah": jumlah_langkah,
-        "status": status,
-        "pemenang": pemenang
-    }
-    
-def reset_game():
-    global giliran, skor_player, skor_cpu
-    global jumlah_langkah, status, pemenang
-    giliran = 0
-    skor_player = 0
-    skor_cpu = 0
-    jumlah_langkah = 0
-    status = "berlangsung"
-    pemenang = ""
+            self.skor_cpu += jumlah_sos
+
+        self.jumlah_langkah += 1
+
+        # Jika papan sudah penuh, tentukan pemenang
+        if self.jumlah_langkah >= self.ukuran_papan * self.ukuran_papan:
+            self.status = False
+            if self.skor_player > self.skor_cpu:
+                self.pemenang = "Player"
+            elif self.skor_cpu > self.skor_player:
+                self.pemenang = "CPU"
+            else:
+                self.pemenang = "Seri"
+            return
+
+        # Jika tidak mendapat SOS, ganti giliran
+        if jumlah_sos == 0:
+            self.giliran = 1 if self.giliran == 0 else 0
+
+    def ambil_status(self):
+        return {
+            "giliran": self.PEMAIN[self.giliran],
+            "giliran_idx": self.giliran,
+            "skor_player": self.skor_player,
+            "skor_cpu": self.skor_cpu,
+            "jumlah_langkah": self.jumlah_langkah,
+            "status": self.status,
+            "pemenang": self.pemenang,
+            "ukuran_papan": self.ukuran_papan,
+        }
+
+    def reset_game(self, ukuran_papan=None):
+        if ukuran_papan is not None:
+            self.ukuran_papan = ukuran_papan
+        self.giliran = 0
+        self.skor_player = 0
+        self.skor_cpu = 0
+        self.jumlah_langkah = 0
+        self.status = True
+        self.pemenang = ""
+
+    def to_dict(self):
+        """Ubah objek ke dict agar bisa disimpan di request.session."""
+        return {
+            "ukuran_papan": self.ukuran_papan,
+            "giliran": self.giliran,
+            "skor_player": self.skor_player,
+            "skor_cpu": self.skor_cpu,
+            "status": self.status,
+            "jumlah_langkah": self.jumlah_langkah,
+            "pemenang": self.pemenang,
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        """Bangun ulang objek GameState dari dict di request.session."""
+        return cls(**data)
