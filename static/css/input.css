@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@source "../../templates/landingpage.html";
+
+@theme {
+    --font-display: "Fredoka", sans-serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+
+    --color-ink: #1E1B4B;
+    --color-cream: #FFFDF5;
+    --color-sun: #FFD166;
+    --color-coral: #FF5D8F;
+    --color-mint: #06D6A0;
+    --color-sky: #38BDF8;
+    --color-grape: #7C3AED;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Latar belakang dot-grid halus ala kertas papan permainan */
+    body {
+        @apply font-sans antialiased text-ink bg-cream min-h-screen flex flex-col overflow-x-hidden selection:bg-sun selection:text-ink;
+        background-image: radial-gradient(#1E1B4B22 1.25px, transparent 1.25px);
+        background-size: 24px 24px;
+    }
+}
+
+@layer components {
+    /* Header sticky */
+    header {
+        @apply sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-ink;
+    }
+
+    header h1 {
+        @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center;
+    }
+
+    header h1 a {
+        @apply inline-flex items-center gap-2.5 font-display font-bold text-2xl tracking-tight text-ink transition-transform duration-150;
+    }
+
+    header h1 a::before {
+        content: "SOS";
+        @apply inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-sun border-2 border-ink font-display font-bold text-sm text-ink -rotate-3 transition-transform duration-150;
+        box-shadow: 3px 3px 0px #1E1B4B;
+    }
+
+    header h1 a:hover::before {
+        @apply rotate-0 bg-coral text-white;
+    }
+
+    /* Area utama */
+    main {
+        @apply flex-1 flex items-center;
+    }
+
+    /* Seksi Hero (#demo-live) */
+    #demo-live {
+        @apply max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-24 text-center flex flex-col items-center gap-6;
+    }
+
+    /* Badge di atas judul */
+    #demo-live > p:first-of-type {
+        @apply inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border-2 border-ink font-display font-semibold text-xs sm:text-sm tracking-wide text-ink;
+        box-shadow: 3px 3px 0px #1E1B4B;
+    }
+
+    #demo-live > p:first-of-type::before {
+        content: "";
+        @apply w-2.5 h-2.5 rounded-full bg-mint animate-pulse;
+    }
+
+    /* Judul utama */
+    #demo-live h2 {
+        @apply font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-ink max-w-3xl;
+    }
+
+    /* Deskripsi */
+    #demo-live > p:nth-of-type(2) {
+        @apply text-base sm:text-lg text-ink/80 max-w-xl leading-relaxed font-medium;
+    }
+
+    /* Wrapper tombol CTA */
+    #demo-live > p:last-of-type {
+        @apply pt-2;
+    }
+
+    /* Tombol CTA Neo-Brutalist */
+    #demo-live > p:last-of-type a {
+        @apply inline-flex items-center justify-center gap-2 bg-coral text-white font-display font-bold text-lg px-7 py-3.5 rounded-2xl border-2 border-ink cursor-pointer;
+        box-shadow: 5px 5px 0px #1E1B4B;
+        transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    #demo-live > p:last-of-type a:hover {
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 6px 6px 0px #1E1B4B;
+    }
+
+    #demo-live > p:last-of-type a:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0px #1E1B4B;
+    }
+
+    /* Footer */
+    footer {
+        @apply border-t-2 border-ink bg-white py-8;
+    }
+
+    footer p {
+        @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-sm font-medium text-ink/70 text-center;
+    }
+}
