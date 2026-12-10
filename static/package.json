@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify",
-    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch"
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "build:gamesos": "tailwindcss -i ./css/gamesos_input.css -o ./css/gamesos.css --minify",
+    "watch:gamesos": "tailwindcss -i ./css/gamesos_input.css -o ./css/gamesos.css --watch"
   },
   "keywords": [],
   "author": "",
