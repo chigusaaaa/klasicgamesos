@@ -4,11 +4,25 @@ from assets.game_state import GameState
 from assets.cpu_move import pilih_langkah_cpu, TINGKAT_KESULITAN
 
 
+def _parse_size(raw_size, default=3):
+    if not raw_size:
+        return default
+    raw_str = str(raw_size).strip().lower()
+    if raw_str in BOARD_SIZES:
+        return BOARD_SIZES[raw_str]
+    try:
+        val = int(raw_str)
+        return val if val in BOARD_SIZES.values() else default
+    except ValueError:
+        return default
+
+
 def _init_session(request, size=3, difficulty="easy"):
     board = Board(size=size)
     state = GameState(ukuran_papan=size)
     request.session["grid"] = board.grid
     request.session["state"] = state.to_dict()
+    request.session["size"] = size
     request.session["difficulty"] = difficulty
     request.session.setdefault("selected_letter", S)
 
@@ -34,6 +48,17 @@ def landing(request):
 
 
 def play_game(request):
+    raw_size = request.POST.get("size") or request.GET.get("size")
+    raw_diff = request.POST.get("difficulty") or request.GET.get("difficulty")
+
+    # Kalau datang dari landingpage sambil bawa pilihan size/difficulty, reset papan sesuai pilihan
+    if raw_size or raw_diff:
+        size = _parse_size(raw_size, default=request.session.get("size", 3))
+        difficulty = (raw_diff or request.session.get("difficulty", "easy")).strip().lower()
+        if difficulty not in TINGKAT_KESULITAN:
+            difficulty = "easy"
+        _init_session(request, size=size, difficulty=difficulty)
+
     board, state = _load_game(request)
     status_info = state.ambil_status()
 
@@ -91,11 +116,8 @@ def move(request):
 
 def reset(request):
     if request.method == "POST":
-        size = int(request.POST.get("size", 3))
-        if size not in BOARD_SIZES.values():
-            size = 3
-
-        difficulty = request.POST.get("difficulty", "easy")
+        size = _parse_size(request.POST.get("size"), default=3)
+        difficulty = request.POST.get("difficulty", "easy").strip().lower()
         if difficulty not in TINGKAT_KESULITAN:
             difficulty = "easy"
 

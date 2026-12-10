@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOS PLUS</title>
+  <title>Clasic SOS</title>
 </head>
 <body>
 
   <header>
     <a href="{% url 'landing' %}">Home</a>
-    <h1>SOS PLUS</h1>
+    <h1>Clasic SOS</h1>
 
     <form method="post" action="{% url 'reset' %}">
       {% csrf_token %}
