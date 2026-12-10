@@ -42,15 +42,17 @@
     <div>CPU: <strong>{{ skor_cpu }}</strong></div>
   </section>
 
-  <div>
-    {% if status == "berlangsung" %}
-      Status: {{ status|title }}
-    {% elif pemenang == "Seri" %}
-      Status: {{ status|title }} — Permainan Seri!
-    {% else %}
-      Status: {{ status|title }} — Pemenang: {{ pemenang }}
-    {% endif %}
-  </div>
+  {% if status == "menyetting" %}
+    <div>Sedang menyetting game</div>
+  {% elif status == "selesai" %}
+    <div>
+      {% if pemenang == "Seri" %}
+        Permainan Seri!
+      {% else %}
+        Pemenang: {{ pemenang }}
+      {% endif %}
+    </div>
+  {% endif %}
 
   <form method="post" action="{% url 'set_letter' %}">
     {% csrf_token %}
@@ -72,7 +74,7 @@
                     type="submit"
                     name="posisi"
                     value="{{ r }},{{ c }}"
-                    {% if cell != " " or status != "berlangsung" %}disabled{% endif %}
+                    {% if cell != " " or status == "selesai" %}disabled{% endif %}
                   >
                     {% if cell != " " %}{{ cell }}{% else %}&nbsp;{% endif %}
                   </button>
@@ -84,6 +86,12 @@
       </div>
     </form>
   </main>
+
+  {% if popup_msg %}
+    <script>
+      alert("{{ popup_msg|escapejs }}");
+    </script>
+  {% endif %}
 
 </body>
 </html>

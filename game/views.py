@@ -17,19 +17,20 @@ def _parse_size(raw_size, default=3):
         return default
 
 
-def _init_session(request, size=3, difficulty="easy"):
+def _init_session(request, size=3, difficulty="easy", status="menyetting"):
     board = Board(size=size)
-    state = GameState(ukuran_papan=size)
+    state = GameState(ukuran_papan=size, status=status)
     request.session["grid"] = board.grid
     request.session["state"] = state.to_dict()
     request.session["size"] = size
     request.session["difficulty"] = difficulty
     request.session.setdefault("selected_letter", S)
+    print("sedang menyetting game" if status == "menyetting" else status)
 
 
 def _load_game(request):
     if "grid" not in request.session or "state" not in request.session:
-        _init_session(request)
+        _init_session(request, status="menyetting")
 
     state_data = request.session["state"]
     board = Board(size=state_data["ukuran_papan"])
@@ -44,23 +45,16 @@ def _save_game(request, board, state):
 
 
 def landing(request):
+    # Reset session biar tiap masuk dari Home selalu mulai dari fase setting dulu
+    request.session.pop("grid", None)
+    request.session.pop("state", None)
     return render(request, "landingpage.html")
 
 
 def play_game(request):
-    raw_size = request.POST.get("size") or request.GET.get("size")
-    raw_diff = request.POST.get("difficulty") or request.GET.get("difficulty")
-
-    # Kalau datang dari landingpage sambil bawa pilihan size/difficulty, reset papan sesuai pilihan
-    if raw_size or raw_diff:
-        size = _parse_size(raw_size, default=request.session.get("size", 3))
-        difficulty = (raw_diff or request.session.get("difficulty", "easy")).strip().lower()
-        if difficulty not in TINGKAT_KESULITAN:
-            difficulty = "easy"
-        _init_session(request, size=size, difficulty=difficulty)
-
     board, state = _load_game(request)
     status_info = state.ambil_status()
+    popup_msg = request.session.pop("popup_msg", "")
 
     context = {
         "papan": board.grid,
@@ -74,6 +68,7 @@ def play_game(request):
         "giliran": status_info["giliran"],
         "status": status_info["status"],
         "pemenang": status_info["pemenang"],
+        "popup_msg": popup_msg,
     }
     return render(request, "Gamesos.html", context)
 
@@ -89,6 +84,14 @@ def set_letter(request):
 def move(request):
     if request.method == "POST":
         board, state = _load_game(request)
+
+        # Kalau user maksa klik kotak sebelum klik Mulai
+        if state.status == "menyetting":
+            request.session["popup_msg"] = (
+                "Silahkan pilih ukuran papan dan tingkat kesulitan terlebih dahulu"
+            )
+            return redirect("play")
+
         posisi = request.POST.get("posisi", "")
         huruf = request.session.get("selected_letter", S)
         difficulty = request.session.get("difficulty", "easy")
@@ -121,6 +124,6 @@ def reset(request):
         if difficulty not in TINGKAT_KESULITAN:
             difficulty = "easy"
 
-        _init_session(request, size=size, difficulty=difficulty)
+        _init_session(request, size=size, difficulty=difficulty, status="berlangsung")
 
     return redirect("play")
