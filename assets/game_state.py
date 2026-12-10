@@ -1,5 +1,6 @@
 from .board import DEFAULT_SIZE
 
+
 class GameState:
     PEMAIN = ["Player", "CPU"]
 
@@ -23,7 +24,8 @@ class GameState:
 
     def proses_giliran(self, jumlah_sos):
         if self.status != "berlangsung":
-            return
+            print(self.status)
+            return self.status
 
         if self.giliran == 0:
             self.skor_player += jumlah_sos
@@ -41,11 +43,15 @@ class GameState:
                 self.pemenang = "CPU"
             else:
                 self.pemenang = "Seri"
-            return
+            print(self.status)
+            return self.status
 
         # Jika tidak mendapat SOS, ganti giliran
         if jumlah_sos == 0:
             self.giliran = 1 if self.giliran == 0 else 0
+
+        print(self.status)
+        return self.status
 
     def ambil_status(self):
         return {
@@ -68,6 +74,8 @@ class GameState:
         self.jumlah_langkah = 0
         self.status = "berlangsung"
         self.pemenang = ""
+        print(self.status)
+        return self.status
 
     def to_dict(self):
         """Ubah objek ke dict agar bisa disimpan di request.session."""

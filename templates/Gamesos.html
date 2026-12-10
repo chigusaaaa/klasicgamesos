@@ -42,15 +42,15 @@
     <div>CPU: <strong>{{ skor_cpu }}</strong></div>
   </section>
 
-  {% if status != "berlangsung" %}
-    <div>
-      {% if pemenang == "Seri" %}
-        Permainan Seri!
-      {% else %}
-        Pemenang: {{ pemenang }}
-      {% endif %}
-    </div>
-  {% endif %}
+  <div>
+    {% if status == "berlangsung" %}
+      Status: {{ status|title }}
+    {% elif pemenang == "Seri" %}
+      Status: {{ status|title }} — Permainan Seri!
+    {% else %}
+      Status: {{ status|title }} — Pemenang: {{ pemenang }}
+    {% endif %}
+  </div>
 
   <form method="post" action="{% url 'set_letter' %}">
     {% csrf_token %}
