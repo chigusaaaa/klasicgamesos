@@ -1,5 +1,5 @@
 import random
-from board import Board, S, O
+from .board import Board, S, O
 
 TINGKAT_KESULITAN = ("easy", "medium", "hard", "expert")
 PELUANG_SERANG_EASY = 30

@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@source "../../templates/Gamesos.html";
+
+@theme {
+    --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    --color-ink: #1E1B4B;
+    --color-cream: #FFFDF5;
+    --color-sun: #FFD166;
+    --color-coral: #FF5D8F;
+    --color-mint: #06D6A0;
+    --color-sky: #38BDF8;
+    --color-grape: #7C3AED;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Latar belakang dot-grid halus ala kertas papan permainan */
+    body {
+        @apply font-sans antialiased text-ink bg-cream min-h-screen flex flex-col items-center pb-12 overflow-x-hidden selection:bg-sun selection:text-ink;
+        background-image: radial-gradient(#1E1B4B22 1.25px, transparent 1.25px);
+        background-size: 24px 24px;
+    }
+}
+
+@layer components {
+    /* ==================== NAVBAR ATAS ==================== */
+    body > header {
+        @apply w-full sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-ink;
+    }
+
+    body > header {
+        @apply px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3;
+    }
+
+    /* Tombol Home */
+    body > header > a {
+        @apply inline-flex items-center gap-1.5 bg-white text-ink font-display font-bold text-sm px-4 py-2 rounded-xl border-2 border-ink cursor-pointer;
+        box-shadow: 3px 3px 0px #1E1B4B;
+        transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    body > header > a:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px #1E1B4B;
+    }
+
+    body > header > a:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #1E1B4B;
+    }
+
+    /* Judul SOS PLUS dengan badge SOS */
+    body > header > h1 {
+        @apply font-display font-bold text-xl sm:text-2xl tracking-tight text-ink flex items-center gap-2;
+    }
+
+    body > header > h1::before {
+        content: "SOS";
+        @apply inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-coral border-2 border-ink font-display font-bold text-white text-xs sm:text-sm -rotate-3;
+        box-shadow: 3px 3px 0px #1E1B4B;
+    }
+
+    /* Form Pengaturan Ukuran, CPU & Reset */
+    body > header > form {
+        @apply flex flex-wrap items-center gap-2 sm:gap-2.5 bg-white px-3 py-1.5 rounded-2xl border-2 border-ink;
+        box-shadow: 3px 3px 0px #1E1B4B;
+    }
+
+    body > header > form label {
+        @apply text-xs font-bold uppercase tracking-wider text-ink/75;
+    }
+
+    body > header > form select {
+        @apply px-2.5 py-1 rounded-lg border-2 border-ink bg-cream font-display font-semibold text-xs sm:text-sm text-ink cursor-pointer focus:outline-none focus:ring-2 focus:ring-sun;
+    }
+
+    body > header > form button[type="submit"] {
+        @apply bg-sun hover:bg-yellow-300 text-ink font-display font-bold px-3.5 py-1.5 rounded-xl border-2 border-ink text-xs sm:text-sm cursor-pointer;
+        box-shadow: 3px 3px 0px #1E1B4B;
+        transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    body > header > form button[type="submit"]:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px #1E1B4B;
+    }
+
+    body > header > form button[type="submit"]:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #1E1B4B;
+    }
+
+    /* ==================== SCOREBOARD ==================== */
+    body > section {
+        @apply w-[calc(100%-2rem)] max-w-lg mt-6 grid grid-cols-3 gap-2.5 sm:gap-3;
+    }
+
+    body > section > div {
+        @apply rounded-2xl border-2 border-ink p-3 flex flex-col items-center justify-center text-center text-xs font-bold uppercase tracking-wider;
+        box-shadow: 4px 4px 0px #1E1B4B;
+    }
+
+    /* Kartu Player */
+    body > section > div:nth-child(1) {
+        @apply bg-coral/15 text-coral;
+    }
+
+    body > section > div:nth-child(1) strong {
+        @apply block font-display font-bold text-2xl sm:text-3xl text-coral leading-none mt-1;
+    }
+
+    /* Kartu Giliran */
+    body > section > div:nth-child(2) {
+        @apply bg-sun/35 text-ink/80;
+    }
+
+    body > section > div:nth-child(2) strong {
+        @apply block font-display font-bold text-base sm:text-lg text-ink leading-tight mt-1 normal-case tracking-normal;
+    }
+
+    /* Kartu CPU */
+    body > section > div:nth-child(3) {
+        @apply bg-sky/15 text-sky-700;
+    }
+
+    body > section > div:nth-child(3) strong {
+        @apply block font-display font-bold text-2xl sm:text-3xl text-sky-600 leading-none mt-1;
+    }
+
+    /* ==================== BANNER SELESAI ==================== */
+    body > div {
+        @apply w-[calc(100%-2rem)] max-w-lg mt-4 py-3 px-5 rounded-2xl border-2 border-ink bg-mint text-ink font-display font-bold text-lg sm:text-xl text-center;
+        box-shadow: 5px 5px 0px #1E1B4B;
+        animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* ==================== PEMILIH HURUF S ATAU O ==================== */
+    body > form {
+        @apply w-[calc(100%-2rem)] max-w-lg mt-4 bg-white rounded-2xl border-2 border-ink px-4 py-3 flex flex-wrap items-center justify-between gap-3;
+        box-shadow: 4px 4px 0px #1E1B4B;
+    }
+
+    body > form > span {
+        @apply text-xs sm:text-sm font-bold text-ink/80 mr-auto;
+    }
+
+    body > form > span strong {
+        @apply inline-block px-2 py-0.5 ml-1 rounded-lg bg-sun border border-ink font-display font-bold text-ink text-sm;
+    }
+
+    body > form button[name="letter"] {
+        @apply w-14 h-11 rounded-xl border-2 border-ink font-display font-bold text-2xl cursor-pointer;
+        box-shadow: 3px 3px 0px #1E1B4B;
+        transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    body > form button[name="letter"][value="S"] {
+        @apply bg-coral text-white;
+    }
+
+    body > form button[name="letter"][value="O"] {
+        @apply bg-sky text-white;
+    }
+
+    body > form button[name="letter"]:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px #1E1B4B;
+    }
+
+    body > form button[name="letter"]:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #1E1B4B;
+    }
+
+    /* ==================== KARTU & PAPAN PERMAINAN ==================== */
+    body > main {
+        @apply w-[calc(100%-2rem)] max-w-lg mt-5 bg-white rounded-3xl border-[3px] border-ink p-4 sm:p-5;
+        box-shadow: 8px 8px 0px #1E1B4B;
+    }
+
+    body > main > form {
+        @apply w-full;
+    }
+
+    div[data-size] {
+        @apply w-full aspect-square p-2.5 sm:p-3 rounded-2xl border-[3px] border-ink bg-sun/35 flex flex-col gap-2 sm:gap-2.5;
+    }
+
+    div[data-size="7"] {
+        @apply p-2 gap-1.5;
+    }
+
+    div[data-size] > div {
+        @apply flex-1 grid gap-2 sm:gap-2.5;
+    }
+
+    div[data-size="3"] > div {
+        @apply grid-cols-3;
+    }
+
+    div[data-size="5"] > div {
+        @apply grid-cols-5;
+    }
+
+    div[data-size="7"] > div {
+        @apply grid-cols-7 gap-1.5;
+    }
+
+    /* Kotak Sel Papan */
+    div[data-size] button[name="posisi"] {
+        @apply w-full h-full rounded-xl border-2 border-ink bg-white font-display font-bold leading-none flex items-center justify-center select-none text-ink transition-all duration-150;
+    }
+
+    div[data-size="3"] button[name="posisi"] {
+        @apply text-4xl sm:text-5xl;
+    }
+
+    div[data-size="5"] button[name="posisi"] {
+        @apply text-2xl sm:text-3xl;
+    }
+
+    div[data-size="7"] button[name="posisi"] {
+        @apply text-lg sm:text-2xl rounded-lg;
+    }
+
+    div[data-size] button[name="posisi"]:not(:disabled) {
+        @apply cursor-pointer hover:bg-sun/25 active:scale-95;
+        box-shadow: 2px 2px 0px #1E1B4B;
+    }
+
+    div[data-size] button[name="posisi"]:disabled {
+        @apply cursor-default bg-white/95;
+    }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    70% { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
