@@ -4,16 +4,16 @@ BOARD_SIZES = {
     "7x7": 7,
     "12x12": 12
 }
-DEFAULT_SIZE = 0
+DEFAULT_SIZE = 3
 
-S = "𝐒"
-O = "⭕"
+S = "S"
+O = "O"
+
 
 class Board:
     # Arah garis lewat tengah (dipakai kalau sel yang ditaruh = O)
     TENGAH = [(0, 1), (1, 0), (1, 1), (1, -1)]
     # Semua arah dari ujung (dipakai kalau sel yang ditaruh = S)
-    
     UJUNG = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, 1), (-1, 1), (1, -1)]
 
     def __init__(self, size=DEFAULT_SIZE):

@@ -32,14 +32,7 @@
         {% endfor %}
       </select>
 
-      <button
-  type="submit"
-  name="posisi"
-  value="{{ r }},{{ c }}"
-  {% if cell != " " or status != "berlangsung" %}disabled{% endif %}
->
-  {% if cell != " " %}{{ cell }}{% else %}&nbsp;{% endif %}
-</button>
+      <button type="submit">Mulai / Reset</button>
     </form>
   </header>
 
@@ -79,9 +72,9 @@
                     type="submit"
                     name="posisi"
                     value="{{ r }},{{ c }}"
-                    {% if cell != "" or status != "berlangsung" %}disabled{% endif %}
+                    {% if cell != " " or status != "berlangsung" %}disabled{% endif %}
                   >
-                    {% if cell %}{{ cell }}{% else %}&nbsp;{% endif %}
+                    {% if cell != " " %}{{ cell }}{% else %}&nbsp;{% endif %}
                   </button>
                 {% endwith %}
               {% endfor %}
