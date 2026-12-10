@@ -6,7 +6,7 @@ SECRET_KEY = 'django-insecure-sos-plus-local-dev-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [klasicgamesos.vercel.app]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
