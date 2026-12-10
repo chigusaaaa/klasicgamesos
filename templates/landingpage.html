@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profil.css' %}">
 </head>
 <body>
     <header>
@@ -25,10 +26,35 @@
             </p>
             <p>
                 {% comment %} Mengarahkan pengguna ke halaman permainan {% endcomment %}
-                <a href="{% url 'game:game_page' %}">Ayo Main Sekarang</a>
+                <a href="{% url 'play' %}">Ayo Main Sekarang</a>
             </p>
         </section>
     </main>
+    <hr>
+    <section id="profil-developer">
+        <h2>Profil Developer</h2>
+        <p>Kelompok 2 PBO — Klasik Game SOS</p>
+
+        <div id="profil-dev">
+            <div class="anggota">
+                <span class="nomor">1</span>
+                <h3 class="nama-dev">Hazwan Fahmi Ghailan</h3>
+                <p class="peran-dev">Developer</p>
+            </div>
+
+            <div class="anggota">
+                <span class="nomor">2</span>
+                <h3 class="nama-dev">Gusti Muhammad Akmal</h3>
+                <p class="peran-dev">Developer</p>
+            </div>
+
+            <div class="anggota">
+                <span class="nomor">3</span>
+                <h3 class="nama-dev">Ihsan Fadhilah</h3>
+                <p class="peran-dev">Developer</p>
+            </div>
+        </div>
+    </section>
     <footer>
         <p>&copy; 2026 Klasik SOS - Kelompok 2 PBO</p>
     </footer>
