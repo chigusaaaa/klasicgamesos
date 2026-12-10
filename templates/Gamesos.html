@@ -11,35 +11,39 @@
     <a href="{% url 'landing' %}">Home</a>
     <h1>SOS PLUS</h1>
 
-    <!-- Form atur ukuran papan, level CPU, & reset -->
     <form method="post" action="{% url 'reset' %}">
       {% csrf_token %}
       <label for="size">Ukuran:</label>
       <select name="size" id="size">
-        <option value="3" {% if size == 3 %}selected{% endif %}>3 x 3</option>
-        <option value="5" {% if size == 5 %}selected{% endif %}>5 x 5</option>
-        <option value="7" {% if size == 7 %}selected{% endif %}>7 x 7</option>
+        {% for s in board_sizes %}
+          <option value="{{ s }}" {% if size == s %}selected{% endif %}>{{ s }} x {{ s }}</option>
+        {% endfor %}
       </select>
 
       <label for="difficulty">CPU:</label>
       <select name="difficulty" id="difficulty">
-        <option value="easy" {% if difficulty == "easy" %}selected{% endif %}>Easy</option>
-        <option value="medium" {% if difficulty == "medium" %}selected{% endif %}>Medium</option>
-        <option value="hard" {% if difficulty == "hard" %}selected{% endif %}>Hard</option>
+        {% for d in difficulties %}
+          <option value="{{ d }}" {% if difficulty == d %}selected{% endif %}>{{ d|title }}</option>
+        {% endfor %}
       </select>
 
-      <button type="submit">Mulai / Reset</button>
+      <button
+  type="submit"
+  name="posisi"
+  value="{{ r }},{{ c }}"
+  {% if cell != " " or status != "berlangsung" %}disabled{% endif %}
+>
+  {% if cell != " " %}{{ cell }}{% else %}&nbsp;{% endif %}
+</button>
     </form>
   </header>
 
-  <!-- Scoreboard -->
   <section>
     <div>Player: <strong>{{ skor_player }}</strong></div>
     <div>Giliran: <strong>{{ giliran }}</strong></div>
     <div>CPU: <strong>{{ skor_cpu }}</strong></div>
   </section>
 
-  <!-- Banner selesai -->
   {% if status != "berlangsung" %}
     <div>
       {% if pemenang == "Seri" %}
@@ -50,7 +54,6 @@
     </div>
   {% endif %}
 
-  <!-- Pilih huruf S atau O (disimpan ke session Django) -->
   <form method="post" action="{% url 'set_letter' %}">
     {% csrf_token %}
     <span>Pilih Huruf (Aktif: <strong>{{ selected_letter }}</strong>):</span>
@@ -58,7 +61,6 @@
     <button type="submit" name="letter" value="O">O</button>
   </form>
 
-  <!-- Papan dinamis: tiap kotak kirim koordinat "baris,kolom" -->
   <main>
     <form method="post" action="{% url 'move' %}">
       {% csrf_token %}
@@ -74,7 +76,7 @@
                     value="{{ r }},{{ c }}"
                     {% if cell != "" or status != "berlangsung" %}disabled{% endif %}
                   >
-                    {{ cell|default:" " }}
+                    {% if cell %}{{ cell }}{% else %}&nbsp;{% endif %}
                   </button>
                 {% endwith %}
               {% endfor %}

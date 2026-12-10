@@ -1,78 +1,104 @@
-import random
 from django.shortcuts import render, redirect
+from assets.board import Board, BOARD_SIZES, S, O
+from assets.game_state import GameState
+from assets.cpu_move import pilih_langkah_cpu, TINGKAT_KESULITAN
 
-# Sesuaikan nama fungsi import dengan isi folder assets/ tim lo
-from assets.board import papan, taruh_huruf, kotak_kosong, reset_papan
-from assets.game_state import ambil_status, reset_game
-# Kalau cpu_move.py udah jadi, tinggal import di sini:
-# from assets.cpu_move import pilih_langkah_cpu
+
+def _init_session(request, size=3, difficulty="easy"):
+    board = Board(size=size)
+    state = GameState(ukuran_papan=size)
+    request.session["grid"] = board.grid
+    request.session["state"] = state.to_dict()
+    request.session["difficulty"] = difficulty
+    request.session.setdefault("selected_letter", S)
+
+
+def _load_game(request):
+    if "grid" not in request.session or "state" not in request.session:
+        _init_session(request)
+
+    state_data = request.session["state"]
+    board = Board(size=state_data["ukuran_papan"])
+    board.grid = request.session["grid"]
+    state = GameState(**state_data)
+    return board, state
+
+
+def _save_game(request, board, state):
+    request.session["grid"] = board.grid
+    request.session["state"] = state.to_dict()
 
 
 def landing(request):
-    return render(request, 'landingpage.html')
+    return render(request, "landingpage.html")
 
 
 def play_game(request):
-    state = ambil_status()  # pastikan return dict: skor_player, skor_cpu, giliran, status, pemenang
-    size = request.session.get('size', len(papan))
-    difficulty = request.session.get('difficulty', 'easy')
-    selected_letter = request.session.get('selected_letter', 'S')
+    board, state = _load_game(request)
+    status_info = state.ambil_status()
 
     context = {
-        'papan': papan,
-        'size': size,
-        'difficulty': difficulty,
-        'selected_letter': selected_letter,
-        'skor_player': state['skor_player'],
-        'skor_cpu': state['skor_cpu'],
-        'giliran': state['giliran'],
-        'status': state['status'],
-        'pemenang': state.get('pemenang', ''),
+        "papan": board.grid,
+        "size": board.size,
+        "board_sizes": list(BOARD_SIZES.values()),
+        "difficulties": list(TINGKAT_KESULITAN),
+        "difficulty": request.session.get("difficulty", "easy"),
+        "selected_letter": request.session.get("selected_letter", S),
+        "skor_player": status_info["skor_player"],
+        "skor_cpu": status_info["skor_cpu"],
+        "giliran": status_info["giliran"],
+        "status": status_info["status"],
+        "pemenang": status_info["pemenang"],
     }
-    return render(request, 'Gamesos.html', context)
+    return render(request, "Gamesos.html", context)
 
 
 def set_letter(request):
-    if request.method == 'POST':
-        letter = request.POST.get('letter', 'S')
-        if letter in ('S', 'O'):
-            request.session['selected_letter'] = letter
-    return redirect('play')
+    if request.method == "POST":
+        letter = request.POST.get("letter", S)
+        if letter in (S, O):
+            request.session["selected_letter"] = letter
+    return redirect("play")
 
 
 def move(request):
-    if request.method == 'POST':
-        posisi = request.POST.get('posisi', '')
-        huruf = request.session.get('selected_letter', 'S')
+    if request.method == "POST":
+        board, state = _load_game(request)
+        posisi = request.POST.get("posisi", "")
+        huruf = request.session.get("selected_letter", S)
+        difficulty = request.session.get("difficulty", "easy")
 
-        if ',' in posisi:
-            baris, kolom = map(int, posisi.split(','))
-            berhasil = taruh_huruf(baris, kolom, huruf)
+        if state.status == "berlangsung" and "," in posisi and huruf in (S, O):
+            r, c = map(int, posisi.split(","))
+            try:
+                jumlah_sos = board.place(r, c, huruf)
+                state.proses_giliran(jumlah_sos)
+            except ValueError:
+                return redirect("play")
 
-            # Kalau langkah player valid & giliran pindah ke CPU, jalanin CPU
-            if berhasil:
-                state = ambil_status()
-                while state['status'] == 'berlangsung' and state['giliran'] == 'CPU':
-                    # Fallback sementara sebelum cpu_move.py lengkap selesai:
-                    kosong = kotak_kosong()
-                    if not kosong:
-                        break
-                    b_cpu, k_cpu = random.choice(kosong)
-                    h_cpu = random.choice(['S', 'O'])
-                    taruh_huruf(b_cpu, k_cpu, h_cpu)
-                    state = ambil_status()
+            while state.status == "berlangsung" and state.PEMAIN[state.giliran] == "CPU":
+                langkah_cpu = pilih_langkah_cpu(board.grid, tingkat=difficulty)
+                if not langkah_cpu:
+                    break
+                r_cpu, c_cpu, huruf_cpu, _ = langkah_cpu
+                sos_cpu = board.place(r_cpu, c_cpu, huruf_cpu)
+                state.proses_giliran(sos_cpu)
 
-    return redirect('play')
+            _save_game(request, board, state)
+
+    return redirect("play")
 
 
 def reset(request):
-    if request.method == 'POST':
-        size = int(request.POST.get('size', 3))
-        difficulty = request.POST.get('difficulty', 'easy')
-        request.session['size'] = size
-        request.session['difficulty'] = difficulty
+    if request.method == "POST":
+        size = int(request.POST.get("size", 3))
+        if size not in BOARD_SIZES.values():
+            size = 3
 
-        reset_papan(size)  # sesuaikan kalau reset_papan tim lo belum nerima parameter size
-        reset_game()
+        difficulty = request.POST.get("difficulty", "easy")
+        if difficulty not in TINGKAT_KESULITAN:
+            difficulty = "easy"
 
-    return redirect('play')
+        _init_session(request, size=size, difficulty=difficulty)
+
+    return redirect("play")
