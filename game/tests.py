@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from com.cpu_move import pilih_langkah_cpu
-from game_engine.board import Board
+from assets.board import Board
 
 
 class SmokeTests(TestCase):
