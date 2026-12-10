@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOS PLUS</title>
+</head>
+<body>
+
+  <header>
+    <a href="{% url 'landing' %}">Home</a>
+    <h1>SOS PLUS</h1>
+
+    <!-- Form atur ukuran papan, level CPU, & reset -->
+    <form method="post" action="{% url 'reset' %}">
+      {% csrf_token %}
+      <label for="size">Ukuran:</label>
+      <select name="size" id="size">
+        <option value="3" {% if size == 3 %}selected{% endif %}>3 x 3</option>
+        <option value="5" {% if size == 5 %}selected{% endif %}>5 x 5</option>
+        <option value="7" {% if size == 7 %}selected{% endif %}>7 x 7</option>
+      </select>
+
+      <label for="difficulty">CPU:</label>
+      <select name="difficulty" id="difficulty">
+        <option value="easy" {% if difficulty == "easy" %}selected{% endif %}>Easy</option>
+        <option value="medium" {% if difficulty == "medium" %}selected{% endif %}>Medium</option>
+        <option value="hard" {% if difficulty == "hard" %}selected{% endif %}>Hard</option>
+      </select>
+
+      <button type="submit">Mulai / Reset</button>
+    </form>
+  </header>
+
+  <!-- Scoreboard -->
+  <section>
+    <div>Player: <strong>{{ skor_player }}</strong></div>
+    <div>Giliran: <strong>{{ giliran }}</strong></div>
+    <div>CPU: <strong>{{ skor_cpu }}</strong></div>
+  </section>
+
+  <!-- Banner selesai -->
+  {% if status != "berlangsung" %}
+    <div>
+      {% if pemenang == "Seri" %}
+        Permainan Seri!
+      {% else %}
+        Pemenang: {{ pemenang }}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Pilih huruf S atau O (disimpan ke session Django) -->
+  <form method="post" action="{% url 'set_letter' %}">
+    {% csrf_token %}
+    <span>Pilih Huruf (Aktif: <strong>{{ selected_letter }}</strong>):</span>
+    <button type="submit" name="letter" value="S">S</button>
+    <button type="submit" name="letter" value="O">O</button>
+  </form>
+
+  <!-- Papan dinamis: tiap kotak kirim koordinat "baris,kolom" -->
+  <main>
+    <form method="post" action="{% url 'move' %}">
+      {% csrf_token %}
+      <div data-size="{{ size }}">
+        {% for row in papan %}
+          {% with r=forloop.counter0 %}
+            <div>
+              {% for cell in row %}
+                {% with c=forloop.counter0 %}
+                  <button
+                    type="submit"
+                    name="posisi"
+                    value="{{ r }},{{ c }}"
+                    {% if cell != "" or status != "berlangsung" %}disabled{% endif %}
+                  >
+                    {{ cell|default:" " }}
+                  </button>
+                {% endwith %}
+              {% endfor %}
+            </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+    </form>
+  </main>
+
+</body>
+</html>
