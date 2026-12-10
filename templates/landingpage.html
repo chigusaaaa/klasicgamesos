@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
-    <link rel="stylesheet" href="{% static 'css/profil.css' %}">
 </head>
 <body>
     <header>
@@ -37,21 +36,39 @@
 
         <div id="profil-dev">
             <div class="anggota">
-                <span class="nomor">1</span>
+                <div class="avatar-wrap">
+                    <img src="{% static 'img/hazwan-pp.jpeg' %}" alt="Hazwan Fahmi Ghailan" class="foto-dev">
+                    <span class="nomor">1</span>
+                </div>
                 <h3 class="nama-dev">Hazwan Fahmi Ghailan</h3>
                 <p class="peran-dev">Developer</p>
+                <a href="https://saweria.co/username1" target="_blank" rel="noopener noreferrer" class="btn-donasi">
+                    Traktir Kopi
+                </a>
             </div>
 
             <div class="anggota">
-                <span class="nomor">2</span>
-                <h3 class="nama-dev">Gusti Muhammad Akmal</h3>
+                <div class="avatar-wrap">
+                    <img src="{% static 'img/dev2.jpg' %}" alt="Gusti Muhammad Akmal" class="foto-dev">
+                    <span class="nomor">2</span>
+                </div>
+                <h3 class="nama-dev">Gusti Muhammad Akmal Kesuma</h3>
                 <p class="peran-dev">Developer</p>
+                <a href="https://saweria.co/username2" target="_blank" rel="noopener noreferrer" class="btn-donasi">
+                    Traktir Kopi
+                </a>
             </div>
 
             <div class="anggota">
-                <span class="nomor">3</span>
+                <div class="avatar-wrap">
+                    <img src="{% static 'img/ihsan-pp.jpeg' %}" alt="Ihsan Fadhilah" class="foto-dev">
+                    <span class="nomor">3</span>
+                </div>
                 <h3 class="nama-dev">Ihsan Fadhilah</h3>
                 <p class="peran-dev">Developer</p>
+                <a href="https://sociabuzz.com/icangbillabong/tribe" target="_blank" rel="noopener noreferrer" class="btn-donasi">
+                    Traktir Kopi
+                </a>
             </div>
         </div>
     </section>
