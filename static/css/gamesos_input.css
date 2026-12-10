@@ -183,6 +183,10 @@
         box-shadow: 8px 8px 0px #1E1B4B;
     }
 
+    body > main:has(div[data-size="12"]) {
+        @apply max-w-2xl p-3 sm:p-5;
+    }
+
     body > main > form {
         @apply w-full;
     }
@@ -193,6 +197,10 @@
 
     div[data-size="7"] {
         @apply p-2 gap-1.5;
+    }
+
+    div[data-size="12"] {
+        @apply p-1.5 sm:p-2 gap-1;
     }
 
     div[data-size] > div {
@@ -211,6 +219,10 @@
         @apply grid-cols-7 gap-1.5;
     }
 
+    div[data-size="12"] > div {
+        @apply grid-cols-12 gap-1;
+    }
+
     /* Kotak Sel Papan */
     div[data-size] button[name="posisi"] {
         @apply w-full h-full rounded-xl border-2 border-ink bg-white font-display font-bold leading-none flex items-center justify-center select-none text-ink transition-all duration-150;
@@ -226,6 +238,10 @@
 
     div[data-size="7"] button[name="posisi"] {
         @apply text-lg sm:text-2xl rounded-lg;
+    }
+
+    div[data-size="12"] button[name="posisi"] {
+        @apply text-xs sm:text-base rounded-lg sm:rounded-xl border-[1.5px];
     }
 
     div[data-size] button[name="posisi"]:not(:disabled) {
