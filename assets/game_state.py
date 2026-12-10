@@ -1,3 +1,5 @@
+from .board import DEFAULT_SIZE
+
 class GameState:
     PEMAIN = ["Player", "CPU"]
 
@@ -7,7 +9,7 @@ class GameState:
         giliran=0,
         skor_player=0,
         skor_cpu=0,
-        status=True,
+        status="berlangsung",
         jumlah_langkah=0,
         pemenang="",
     ):
@@ -20,7 +22,7 @@ class GameState:
         self.pemenang = pemenang
 
     def proses_giliran(self, jumlah_sos):
-        if not self.status:
+        if self.status != "berlangsung":
             return
 
         if self.giliran == 0:
@@ -32,7 +34,7 @@ class GameState:
 
         # Jika papan sudah penuh, tentukan pemenang
         if self.jumlah_langkah >= self.ukuran_papan * self.ukuran_papan:
-            self.status = False
+            self.status = "selesai"
             if self.skor_player > self.skor_cpu:
                 self.pemenang = "Player"
             elif self.skor_cpu > self.skor_player:
@@ -64,7 +66,7 @@ class GameState:
         self.skor_player = 0
         self.skor_cpu = 0
         self.jumlah_langkah = 0
-        self.status = True
+        self.status = "berlangsung"
         self.pemenang = ""
 
     def to_dict(self):
@@ -78,8 +80,3 @@ class GameState:
             "jumlah_langkah": self.jumlah_langkah,
             "pemenang": self.pemenang,
         }
-
-    @classmethod
-    def from_dict(cls, data):
-        """Bangun ulang objek GameState dari dict di request.session."""
-        return cls(**data)
