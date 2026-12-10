@@ -6,7 +6,11 @@ SECRET_KEY = 'django-insecure-sos-plus-local-dev-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['klasicgamesos.vercel.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = [
+    'klasicgamesos.vercel.app',
+    'localhost',
+    '127.0.0.1',
+    'gamesos.ihsanfdlh.my.id']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -26,6 +30,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -69,4 +74,9 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+WHITENOISE_USE_FINDERS = True
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
