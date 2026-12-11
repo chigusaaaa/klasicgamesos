@@ -31,6 +31,9 @@
     /* ==================== NAVBAR ATAS ==================== */
     body > header {
         @apply w-full sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-ink;
+    }
+
+    body > header {
         @apply px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3;
     }
 
@@ -102,6 +105,7 @@
         box-shadow: 4px 4px 0px #1E1B4B;
     }
 
+    /* Kartu Player */
     body > section > div:nth-child(1) {
         @apply bg-coral/15 text-coral;
     }
@@ -110,6 +114,7 @@
         @apply block font-display font-bold text-2xl sm:text-3xl text-coral leading-none mt-1;
     }
 
+    /* Kartu Giliran */
     body > section > div:nth-child(2) {
         @apply bg-sun/35 text-ink/80;
     }
@@ -118,6 +123,7 @@
         @apply block font-display font-bold text-base sm:text-lg text-ink leading-tight mt-1 normal-case tracking-normal;
     }
 
+    /* Kartu CPU */
     body > section > div:nth-child(3) {
         @apply bg-sky/15 text-sky-700;
     }
@@ -126,7 +132,7 @@
         @apply block font-display font-bold text-2xl sm:text-3xl text-sky-600 leading-none mt-1;
     }
 
-    /* ==================== BANNER STATUS / SELESAI ==================== */
+    /* ==================== BANNER SELESAI ==================== */
     body > div {
         @apply w-[calc(100%-2rem)] max-w-lg mt-4 py-3 px-5 rounded-2xl border-2 border-ink bg-mint text-ink font-display font-bold text-lg sm:text-xl text-center;
         box-shadow: 5px 5px 0px #1E1B4B;
@@ -171,186 +177,42 @@
         box-shadow: 1px 1px 0px #1E1B4B;
     }
 
-    /* ==================== FORM SKIN & UPLOAD PNG ==================== */
-    form.skin-form {
-        @apply grid grid-cols-12 items-center gap-2.5 sm:gap-3 bg-white px-4 py-3.5 rounded-2xl border-2 border-ink;
-        box-shadow: 4px 4px 0px #1E1B4B;
-        transition: box-shadow 0.18s ease, transform 0.18s ease;
-    }
-
-    form.skin-form:focus-within {
-        box-shadow: 6px 6px 0px #1E1B4B;
-    }
-
-    form.skin-form label {
-        @apply col-span-5 sm:col-span-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink/80;
-    }
-
-    form.skin-form label::before {
-        content: "";
-        @apply inline-block w-2.5 h-2.5 rounded-full bg-grape border border-ink shrink-0;
-    }
-
-    form.skin-form select {
-        @apply col-span-7 sm:col-span-9 w-full px-3 py-2 rounded-xl border-2 border-ink bg-cream font-display font-semibold text-xs sm:text-sm text-ink cursor-pointer transition-all duration-150;
-        box-shadow: 2px 2px 0px #1E1B4B;
-    }
-
-    form.skin-form select:hover {
-        @apply bg-sun/20;
-        transform: translate(-1px, -1px);
-        box-shadow: 3px 3px 0px #1E1B4B;
-    }
-
-    form.skin-form select:focus {
-        @apply outline-none ring-2 ring-sun bg-white;
-    }
-
-    /* Input Upload PNG + Tombol Choose File Interaktif */
-    form.skin-form input[type="file"] {
-        @apply col-span-12 sm:col-span-8 w-full min-w-0 max-w-none overflow-hidden text-ellipsis whitespace-nowrap p-2 rounded-xl border-2 border-dashed border-ink/50 bg-cream/75 text-xs font-medium text-ink/75 cursor-pointer transition-all duration-150;
-    }
-
-    form.skin-form input[type="file"]:hover {
-        @apply border-ink bg-sun/15 text-ink;
-    }
-
-    form.skin-form input[type="file"]:focus-visible {
-        @apply outline-none border-solid border-ink ring-2 ring-sun;
-    }
-
-    form.skin-form input[type="file"]::file-selector-button {
-        margin-right: 0.65rem;
-        padding: 0.4rem 0.85rem;
-        border-radius: 0.65rem;
-        border: 2px solid var(--color-ink);
-        background-color: var(--color-sky);
-        color: #ffffff;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 0.75rem;
-        letter-spacing: 0.01em;
-        cursor: pointer;
-        box-shadow: 2px 2px 0px #1E1B4B;
-        transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    box-shadow 0.14s ease,
-                    background-color 0.15s ease;
-    }
-
-    form.skin-form input[type="file"]:hover::file-selector-button,
-    form.skin-form input[type="file"]::file-selector-button:hover {
-        background-color: var(--color-grape);
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: 3.5px 3.5px 0px #1E1B4B;
-    }
-
-    form.skin-form input[type="file"]:active::file-selector-button,
-    form.skin-form input[type="file"]::file-selector-button:active {
-        transform: translate(1.5px, 1.5px);
-        box-shadow: 0px 0px 0px #1E1B4B;
-    }
-
-    /* Tombol Terapkan Interaktif */
-    form.skin-form button[type="submit"] {
-        @apply col-span-12 sm:col-span-4 relative overflow-hidden inline-flex items-center justify-center bg-mint text-ink font-display font-bold px-4 py-2.5 rounded-xl border-2 border-ink text-xs sm:text-sm tracking-wide cursor-pointer select-none;
-        box-shadow: 3px 3px 0px #1E1B4B;
-        transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    box-shadow 0.14s ease,
-                    background-color 0.15s ease;
-    }
-
-    form.skin-form button[type="submit"]::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            120deg,
-            transparent 25%,
-            rgba(255, 255, 255, 0.55) 50%,
-            transparent 75%
-        );
-        transform: translateX(-120%);
-        transition: transform 0.45s ease;
-        pointer-events: none;
-    }
-
-    form.skin-form button[type="submit"]:hover {
-        @apply bg-emerald-300;
-        transform: translate(-2px, -2px);
-        box-shadow: 5px 5px 0px #1E1B4B;
-    }
-
-    form.skin-form button[type="submit"]:hover::after {
-        transform: translateX(120%);
-    }
-
-    form.skin-form button[type="submit"]:active {
-        @apply bg-emerald-400;
-        transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0px #1E1B4B;
-    }
-
-    form.skin-form button[type="submit"]:focus-visible {
-        @apply outline-none ring-2 ring-sun ring-offset-2;
-    }
-
-    /* ==================== KARTU & PAPAN PERMAINAN (STRUKTUR SEMUA UKURAN) ==================== */
+    /* ==================== KARTU & PAPAN PERMAINAN ==================== */
     body > main {
-        @apply w-[calc(100%-2rem)] max-w-lg mt-5 bg-white rounded-3xl border-[3px] border-ink p-4 sm:p-5 transition-colors duration-200;
+        @apply w-[calc(100%-2rem)] max-w-lg mt-5 bg-white rounded-3xl border-[3px] border-ink p-4 sm:p-5;
         box-shadow: 8px 8px 0px #1E1B4B;
     }
 
-    body > main:has(div[data-size="7"]) {
-        @apply max-w-xl p-3.5 sm:p-5;
-    }
-
     body > main:has(div[data-size="12"]) {
-        @apply max-w-2xl p-2.5 sm:p-4;
+        @apply max-w-2xl p-3 sm:p-5;
     }
 
     body > main > form {
         @apply w-full;
     }
 
-    /* Base Papan = Skin Klasik (Kuning) */
     div[data-size] {
-        --cell-shadow: 2.5px;
-        --cell-shadow-color: #1E1B4B;
-        @apply w-full aspect-square p-2.5 sm:p-3 rounded-2xl border-[3px] border-ink flex flex-col gap-2 sm:gap-2.5 overflow-hidden transition-colors duration-200;
-        background: linear-gradient(145deg, #FFF3B0 0%, #FFD166 100%);
-        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
-    }
-
-    div[data-size="3"] {
-        --cell-shadow: 3px;
-        @apply p-3 sm:p-3.5 gap-2.5 sm:gap-3;
-    }
-
-    div[data-size="5"] {
-        --cell-shadow: 2.5px;
-        @apply p-2.5 sm:p-3 gap-2 sm:gap-2.5;
+        @apply w-full aspect-square p-2.5 sm:p-3 rounded-2xl border-[3px] border-ink bg-sun/35 flex flex-col gap-2 sm:gap-2.5;
     }
 
     div[data-size="7"] {
-        --cell-shadow: 2px;
-        @apply p-2 sm:p-2.5 gap-1.5;
+        @apply p-2 gap-1.5;
     }
 
     div[data-size="12"] {
-        --cell-shadow: 1px;
-        @apply p-1.5 sm:p-2 gap-1 rounded-xl sm:rounded-2xl;
+        @apply p-1.5 sm:p-2 gap-1;
     }
 
     div[data-size] > div {
-        @apply flex-1 min-h-0 grid gap-2 sm:gap-2.5;
+        @apply flex-1 grid gap-2 sm:gap-2.5;
     }
 
     div[data-size="3"] > div {
-        @apply grid-cols-3 gap-2.5 sm:gap-3;
+        @apply grid-cols-3;
     }
 
     div[data-size="5"] > div {
-        @apply grid-cols-5 gap-2 sm:gap-2.5;
+        @apply grid-cols-5;
     }
 
     div[data-size="7"] > div {
@@ -361,243 +223,91 @@
         @apply grid-cols-12 gap-1;
     }
 
-    /* Kotak Sel Papan (Default: Klasik Kuning) */
+    /* Kotak Sel Papan */
     div[data-size] button[name="posisi"] {
-        @apply w-full h-full min-w-0 min-h-0 p-0 rounded-xl border-2 border-ink bg-white font-display font-bold leading-none flex items-center justify-center select-none text-ink;
-        transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    box-shadow 0.12s ease,
-                    background-color 0.15s ease,
-                    border-color 0.15s ease;
+        @apply w-full h-full rounded-xl border-2 border-ink bg-white font-display font-bold leading-none flex items-center justify-center select-none text-ink transition-all duration-150;
     }
 
     div[data-size="3"] button[name="posisi"] {
-        @apply text-4xl sm:text-5xl rounded-2xl;
+        @apply text-4xl sm:text-5xl;
     }
 
     div[data-size="5"] button[name="posisi"] {
-        @apply text-2xl sm:text-3xl rounded-xl;
+        @apply text-2xl sm:text-3xl;
     }
 
     div[data-size="7"] button[name="posisi"] {
-        @apply text-lg sm:text-2xl rounded-lg border-2;
+        @apply text-lg sm:text-2xl rounded-lg;
     }
 
     div[data-size="12"] button[name="posisi"] {
-        @apply text-[11px] sm:text-base rounded-md sm:rounded-lg border-[1.5px];
+        @apply text-xs sm:text-base rounded-lg sm:rounded-xl border-[1.5px];
     }
 
     div[data-size] button[name="posisi"]:not(:disabled) {
-        @apply cursor-pointer;
-        box-shadow: var(--cell-shadow) var(--cell-shadow) 0px var(--cell-shadow-color);
-    }
-
-    div[data-size] button[name="posisi"]:not(:disabled):hover {
-        @apply bg-amber-50;
-        transform: translate(-1px, -1px);
-        box-shadow: calc(var(--cell-shadow) + 1px) calc(var(--cell-shadow) + 1px) 0px var(--cell-shadow-color);
-    }
-
-    div[data-size="12"] button[name="posisi"]:not(:disabled):hover {
-        transform: translate(-0.5px, -0.5px);
-        box-shadow: 1.5px 1.5px 0px var(--cell-shadow-color);
-    }
-
-    div[data-size] button[name="posisi"]:not(:disabled):active {
-        transform: translate(1px, 1px);
-        box-shadow: 0px 0px 0px var(--cell-shadow-color);
+        @apply cursor-pointer hover:bg-sun/25 active:scale-95;
+        box-shadow: 2px 2px 0px #1E1B4B;
     }
 
     div[data-size] button[name="posisi"]:disabled {
-        @apply cursor-default bg-cream text-ink;
-        box-shadow: inset 0 1px 0 rgba(30, 27, 75, 0.08);
+        @apply cursor-default bg-white/95;
     }
 
-    /* ==================== 1. SKIN KLASIK (KUNING) ==================== */
-    body > main:has(div[data-skin="classic"]),
-    body > main:has(div[data-skin="klasik"]),
-    body > main:has(div[data-skin="default"]) {
-        background-color: #FFFDF5;
-        border-color: var(--color-ink);
+    /* ==================== FORM SKIN & UPLOAD PNG ==================== */
+    form.skin-form label {
+        @apply text-xs font-bold uppercase tracking-wider text-ink/75;
     }
 
-    div[data-size][data-skin="classic"],
-    div[data-size][data-skin="klasik"],
-    div[data-size][data-skin="default"] {
-        --cell-shadow-color: #1E1B4B;
-        background: linear-gradient(145deg, #FFF3B0 0%, #FFD166 100%);
+    form.skin-form select {
+        @apply px-2.5 py-1 rounded-lg border-2 border-ink bg-cream font-display font-semibold text-xs sm:text-sm text-ink cursor-pointer;
     }
 
-    /* ==================== 2. SKIN DARK NEON ==================== */
-    body > main:has(div[data-skin="dark"]) {
-        background-color: #0F172A;
-        border-color: #38BDF8;
-        box-shadow: 8px 8px 0px #1E1B4B, 0 0 24px rgba(56, 189, 248, 0.25);
+    form.skin-form input[type="file"] {
+        @apply text-xs text-ink max-w-[180px] cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-2 file:border-ink file:bg-cream file:font-display file:font-semibold file:text-xs file:cursor-pointer;
     }
 
-    div[data-size][data-skin="dark"] {
-        --cell-shadow-color: #0284C7;
-        background: radial-gradient(circle at top left, #1E1B4B 0%, #090D1A 75%);
-        border-color: #38BDF8;
-        box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.25);
+    form.skin-form button[type="submit"] {
+        @apply bg-mint hover:bg-emerald-300 text-ink font-display font-bold px-3.5 py-1.5 rounded-xl border-2 border-ink text-xs sm:text-sm cursor-pointer;
+        box-shadow: 3px 3px 0px #1E1B4B;
     }
 
-    div[data-size][data-skin="dark"] button[name="posisi"] {
-        background-color: #1E293B;
-        color: #FFD166;
-        border-color: rgba(56, 189, 248, 0.75);
+    /* ==================== SKIN PAPAN ==================== */
+    /* Dark Neon */
+    div[data-skin="dark"] {
+        @apply bg-ink border-ink;
+    }
+    div[data-skin="dark"] button[name="posisi"] {
+        @apply bg-slate-800 text-sun border-sky;
+    }
+    div[data-skin="dark"] button[name="posisi"]:not(:disabled) {
+        @apply hover:bg-slate-700;
+    }
+    div[data-skin="dark"] button[name="posisi"]:disabled {
+        @apply bg-slate-900 text-mint;
     }
 
-    div[data-size][data-skin="dark"] button[name="posisi"]:not(:disabled) {
-        box-shadow: var(--cell-shadow) var(--cell-shadow) 0px #0284C7,
-                    0 0 6px rgba(56, 189, 248, 0.22);
+    /* Mint Pop */
+    div[data-skin="mint"] {
+        @apply bg-mint/40 border-ink;
+    }
+    div[data-skin="mint"] button[name="posisi"] {
+        @apply bg-cream text-ink;
     }
 
-    div[data-size][data-skin="dark"] button[name="posisi"]:not(:disabled):hover {
-        background-color: #27354D;
-        border-color: #06D6A0;
-        box-shadow: calc(var(--cell-shadow) + 1px) calc(var(--cell-shadow) + 1px) 0px #06D6A0,
-                    0 0 12px rgba(6, 214, 160, 0.45);
+    /* Pink Candy */
+    div[data-skin="coral"] {
+        @apply bg-coral/35 border-ink;
+    }
+    div[data-skin="coral"] button[name="posisi"] {
+        @apply bg-rose-50 text-ink;
     }
 
-    div[data-size="12"][data-skin="dark"] button[name="posisi"]:not(:disabled) {
-        border-color: rgba(56, 189, 248, 0.55);
-        box-shadow: 1px 1px 0px #0284C7;
+    /* Custom PNG (sel semi-transparan biar gambar PNG tembus & huruf tetap kebaca) */
+    div[data-skin="custom"] button[name="posisi"] {
+        @apply bg-white/75 backdrop-blur-[2px] text-ink;
     }
-
-    div[data-size="12"][data-skin="dark"] button[name="posisi"]:not(:disabled):hover {
-        box-shadow: 1.5px 1.5px 0px #06D6A0, 0 0 6px rgba(6, 214, 160, 0.45);
-    }
-
-    div[data-size][data-skin="dark"] button[name="posisi"]:disabled {
-        background-color: #0B1120;
-        color: #06D6A0;
-        border-color: rgba(6, 214, 160, 0.55);
-        text-shadow: 0 0 10px rgba(6, 214, 160, 0.75);
-        box-shadow: inset 0 0 8px rgba(6, 214, 160, 0.14);
-    }
-
-    div[data-size="12"][data-skin="dark"] button[name="posisi"]:disabled {
-        text-shadow: 0 0 5px rgba(6, 214, 160, 0.7);
-    }
-
-    /* ==================== 3. SKIN MINT POP ==================== */
-    body > main:has(div[data-skin="mint"]) {
-        background-color: #F0FDF9;
-        border-color: var(--color-ink);
-        box-shadow: 8px 8px 0px #065F46;
-    }
-
-    div[data-size][data-skin="mint"] {
-        --cell-shadow-color: #065F46;
-        background: linear-gradient(145deg, #A7F3D0 0%, #34D399 100%);
-        border-color: var(--color-ink);
-        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
-    }
-
-    div[data-size][data-skin="mint"] button[name="posisi"] {
-        background-color: #FFFDF5;
-        color: #064E3B;
-        border-color: #1E1B4B;
-    }
-
-    div[data-size][data-skin="mint"] button[name="posisi"]:not(:disabled):hover {
-        background-color: #D1FAE5;
-        border-color: #065F46;
-    }
-
-    div[data-size][data-skin="mint"] button[name="posisi"]:disabled {
-        background-color: #ECFDF5;
-        color: #047857;
-        border-color: #065F46;
-        box-shadow: inset 0 1px 0 rgba(6, 95, 70, 0.15);
-    }
-
-    /* ==================== 4. SKIN PINK CANDY ==================== */
-    body > main:has(div[data-skin="coral"]),
-    body > main:has(div[data-skin="pink"]) {
-        background-color: #FFF1F5;
-        border-color: var(--color-ink);
-        box-shadow: 8px 8px 0px #9D174D;
-    }
-
-    div[data-size][data-skin="coral"],
-    div[data-size][data-skin="pink"] {
-        --cell-shadow-color: #9D174D;
-        background: linear-gradient(145deg, #FBCFE8 0%, #FF5D8F 100%);
-        border-color: var(--color-ink);
-        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
-    }
-
-    div[data-size][data-skin="coral"] button[name="posisi"],
-    div[data-size][data-skin="pink"] button[name="posisi"] {
-        background-color: #FFF5F7;
-        color: #9D174D;
-        border-color: #1E1B4B;
-    }
-
-    div[data-size][data-skin="coral"] button[name="posisi"]:not(:disabled):hover,
-    div[data-size][data-skin="pink"] button[name="posisi"]:not(:disabled):hover {
-        background-color: #FCE7F3;
-        border-color: #BE185D;
-    }
-
-    div[data-size][data-skin="coral"] button[name="posisi"]:disabled,
-    div[data-size][data-skin="pink"] button[name="posisi"]:disabled {
-        background-color: #FFFFFF;
-        color: #BE123C;
-        border-color: #BE185D;
-        box-shadow: inset 0 1px 0 rgba(157, 23, 77, 0.15);
-    }
-
-    /* ==================== 5. SKIN CUSTOM PNG ==================== */
-    body > main:has(div[data-skin="custom"]) {
-        background-color: #FFFFFF;
-        border-color: var(--color-ink);
-        box-shadow: 8px 8px 0px #1E1B4B;
-    }
-
-    div[data-size][data-skin="custom"] {
-        --cell-shadow-color: rgba(30, 27, 75, 0.78);
-        background-image: none;
-        background-color: #E2E8F0;
-        background-repeat: no-repeat;
-        border-color: var(--color-ink);
-        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
-    }
-
-    div[data-size][data-skin="custom"] button[name="posisi"] {
-        @apply backdrop-blur-[2px];
-        background-color: rgba(255, 255, 255, 0.62);
-        color: #1E1B4B;
-        border-color: rgba(30, 27, 75, 0.85);
-    }
-
-    div[data-size][data-skin="custom"] button[name="posisi"]:not(:disabled):hover {
-        background-color: rgba(255, 255, 255, 0.84);
-        border-color: #1E1B4B;
-    }
-
-    /* Pada 7x7 & 12x12, sel kosong dibuat sedikit lebih transparan agar gambar PNG tidak tertutup grid */
-    div[data-size="7"][data-skin="custom"] button[name="posisi"]:not(:disabled),
-    div[data-size="12"][data-skin="custom"] button[name="posisi"]:not(:disabled) {
-        @apply backdrop-blur-[1px];
-        background-color: rgba(255, 255, 255, 0.52);
-        border-color: rgba(30, 27, 75, 0.68);
-    }
-
-    div[data-size="7"][data-skin="custom"] button[name="posisi"]:not(:disabled):hover,
-    div[data-size="12"][data-skin="custom"] button[name="posisi"]:not(:disabled):hover {
-        background-color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* Sel terisi pada Custom PNG dibuat lebih solid agar huruf S/O tetap jelas terbaca */
-    div[data-size][data-skin="custom"] button[name="posisi"]:disabled {
-        @apply backdrop-blur-[4px];
-        background-color: rgba(255, 255, 255, 0.88);
-        color: #1E1B4B;
-        border-color: #1E1B4B;
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    div[data-skin="custom"] button[name="posisi"]:disabled {
+        @apply bg-white/85;
     }
 }
 
