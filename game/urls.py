@@ -7,4 +7,5 @@ urlpatterns = [
     path("move/", views.move, name="move"),
     path("letter/", views.set_letter, name="set_letter"),
     path("reset/", views.reset, name="reset"),
+    path("customize/", views.customize_board, name="customize"),
 ]

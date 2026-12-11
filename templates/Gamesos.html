@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clasic SOS</title>
+  <title>SOS PLUS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,10 +63,28 @@
     <button type="submit" name="letter" value="O">O</button>
   </form>
 
+  <form method="post" action="{% url 'customize' %}" enctype="multipart/form-data" class="skin-form">
+    {% csrf_token %}
+    <label for="skin">Skin Papan:</label>
+    <select name="skin" id="skin">
+      {% for kode, label in skins %}
+        <option value="{{ kode }}" {% if skin == kode %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <input type="file" name="bg_png" accept=".png,image/png" />
+    <button type="submit">Terapkan</button>
+  </form>
+
   <main>
     <form method="post" action="{% url 'move' %}">
       {% csrf_token %}
-      <div data-size="{{ size }}">
+      <div
+        data-size="{{ size }}"
+        data-skin="{{ skin }}"
+        {% if skin == "custom" and custom_bg_url %}
+          style="background-image: url('{{ custom_bg_url }}'); background-size: cover; background-position: center;"
+        {% endif %}
+      >
         {% for row in papan %}
           {% with r=forloop.counter0 %}
             <div>

@@ -1,7 +1,20 @@
+import os
+import uuid
+from django.conf import settings
 from django.shortcuts import render, redirect
 from assets.board import Board, BOARD_SIZES, S, O
 from assets.game_state import GameState
 from assets.cpu_move import pilih_langkah_cpu, TINGKAT_KESULITAN
+
+BOARD_SKINS = [
+    ("classic", "Klasik"),
+    ("dark", "Dark Neon"),
+    ("mint", "Mint Pop"),
+    ("coral", "Pink Candy"),
+    ("custom", "Custom PNG"),
+]
+VALID_SKINS = {kode for kode, _ in BOARD_SKINS}
+MAX_PNG_BYTES = 5 * 1024 * 1024  # maksimal 5 MB
 
 
 def _parse_size(raw_size, default=3):
@@ -25,6 +38,7 @@ def _init_session(request, size=3, difficulty="easy", status="menyetting"):
     request.session["size"] = size
     request.session["difficulty"] = difficulty
     request.session.setdefault("selected_letter", S)
+    request.session.setdefault("skin", "classic")
     print("sedang menyetting game" if status == "menyetting" else status)
 
 
@@ -45,7 +59,6 @@ def _save_game(request, board, state):
 
 
 def landing(request):
-    # Reset session biar tiap masuk dari Home selalu mulai dari fase setting dulu
     request.session.pop("grid", None)
     request.session.pop("state", None)
     return render(request, "landingpage.html")
@@ -63,6 +76,9 @@ def play_game(request):
         "difficulties": list(TINGKAT_KESULITAN),
         "difficulty": request.session.get("difficulty", "easy"),
         "selected_letter": request.session.get("selected_letter", S),
+        "skin": request.session.get("skin", "classic"),
+        "skins": BOARD_SKINS,
+        "custom_bg_url": request.session.get("custom_bg_url", ""),
         "skor_player": status_info["skor_player"],
         "skor_cpu": status_info["skor_cpu"],
         "giliran": status_info["giliran"],
@@ -81,11 +97,46 @@ def set_letter(request):
     return redirect("play")
 
 
+def customize_board(request):
+    if request.method == "POST":
+        skin = request.POST.get("skin", "classic")
+        bg_file = request.FILES.get("bg_png")
+
+        if bg_file:
+            if not bg_file.name.lower().endswith(".png"):
+                request.session["popup_msg"] = "File background harus berformat .png"
+                return redirect("play")
+            if bg_file.size > MAX_PNG_BYTES:
+                request.session["popup_msg"] = "Ukuran file PNG maksimal 5 MB"
+                return redirect("play")
+
+            folder = os.path.join(settings.MEDIA_ROOT, "board_bg")
+            os.makedirs(folder, exist_ok=True)
+            filename = f"{uuid.uuid4().hex}.png"
+            filepath = os.path.join(folder, filename)
+
+            with open(filepath, "wb+") as dest:
+                for chunk in bg_file.chunks():
+                    dest.write(chunk)
+
+            request.session["custom_bg_url"] = f"{settings.MEDIA_URL}board_bg/{filename}"
+            request.session["skin"] = "custom"
+            return redirect("play")
+
+        if skin == "custom" and not request.session.get("custom_bg_url"):
+            request.session["popup_msg"] = "Upload file PNG dulu untuk pakai skin Custom"
+            return redirect("play")
+
+        if skin in VALID_SKINS:
+            request.session["skin"] = skin
+
+    return redirect("play")
+
+
 def move(request):
     if request.method == "POST":
         board, state = _load_game(request)
 
-        # Kalau user maksa klik kotak sebelum klik Mulai
         if state.status == "menyetting":
             request.session["popup_msg"] = (
                 "Silahkan pilih ukuran papan dan tingkat kesulitan terlebih dahulu"

@@ -6,6 +6,9 @@ SECRET_KEY = 'django-insecure-sos-plus-local-dev-key'
 
 DEBUG = True
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 ALLOWED_HOSTS = [
     'klasicgamesos.vercel.app',
     'localhost',

@@ -252,6 +252,63 @@
     div[data-size] button[name="posisi"]:disabled {
         @apply cursor-default bg-white/95;
     }
+
+    /* ==================== FORM SKIN & UPLOAD PNG ==================== */
+    form.skin-form label {
+        @apply text-xs font-bold uppercase tracking-wider text-ink/75;
+    }
+
+    form.skin-form select {
+        @apply px-2.5 py-1 rounded-lg border-2 border-ink bg-cream font-display font-semibold text-xs sm:text-sm text-ink cursor-pointer;
+    }
+
+    form.skin-form input[type="file"] {
+        @apply text-xs text-ink max-w-[180px] cursor-pointer file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-2 file:border-ink file:bg-cream file:font-display file:font-semibold file:text-xs file:cursor-pointer;
+    }
+
+    form.skin-form button[type="submit"] {
+        @apply bg-mint hover:bg-emerald-300 text-ink font-display font-bold px-3.5 py-1.5 rounded-xl border-2 border-ink text-xs sm:text-sm cursor-pointer;
+        box-shadow: 3px 3px 0px #1E1B4B;
+    }
+
+    /* ==================== SKIN PAPAN ==================== */
+    /* Dark Neon */
+    div[data-skin="dark"] {
+        @apply bg-ink border-ink;
+    }
+    div[data-skin="dark"] button[name="posisi"] {
+        @apply bg-slate-800 text-sun border-sky;
+    }
+    div[data-skin="dark"] button[name="posisi"]:not(:disabled) {
+        @apply hover:bg-slate-700;
+    }
+    div[data-skin="dark"] button[name="posisi"]:disabled {
+        @apply bg-slate-900 text-mint;
+    }
+
+    /* Mint Pop */
+    div[data-skin="mint"] {
+        @apply bg-mint/40 border-ink;
+    }
+    div[data-skin="mint"] button[name="posisi"] {
+        @apply bg-cream text-ink;
+    }
+
+    /* Pink Candy */
+    div[data-skin="coral"] {
+        @apply bg-coral/35 border-ink;
+    }
+    div[data-skin="coral"] button[name="posisi"] {
+        @apply bg-rose-50 text-ink;
+    }
+
+    /* Custom PNG (sel semi-transparan biar gambar PNG tembus & huruf tetap kebaca) */
+    div[data-skin="custom"] button[name="posisi"] {
+        @apply bg-white/75 backdrop-blur-[2px] text-ink;
+    }
+    div[data-skin="custom"] button[name="posisi"]:disabled {
+        @apply bg-white/85;
+    }
 }
 
 @keyframes popIn {
