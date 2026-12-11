@@ -1,6 +1,6 @@
 # Klasic Game SOS
 
-Tugas UTS
+Tugas UAS
 
 Nama :
 1. Hazwan Fahmi Ghailan
