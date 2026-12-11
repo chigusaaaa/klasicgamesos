@@ -63,7 +63,7 @@
     <button type="submit" name="letter" value="O">O</button>
   </form>
 
-  <form method="post" action="{% url 'customize' %}" enctype="multipart/form-data" class="skin-form">
+  <form method="post" action="{% url 'customize' %}" class="skin-form" id="skinForm">
     {% csrf_token %}
     <label for="skin">Skin Papan:</label>
     <select name="skin" id="skin">
@@ -71,20 +71,14 @@
         <option value="{{ kode }}" {% if skin == kode %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
-    <input type="file" name="bg_png" accept=".png,image/png" />
+    <input type="file" id="bgInput" accept=".png,image/png" />
     <button type="submit">Terapkan</button>
   </form>
 
   <main>
     <form method="post" action="{% url 'move' %}">
       {% csrf_token %}
-      <div
-        data-size="{{ size }}"
-        data-skin="{{ skin }}"
-        {% if skin == "custom" and custom_bg_url %}
-          style="background-image: url('{{ custom_bg_url }}'); background-size: cover; background-position: center;"
-        {% endif %}
-      >
+      <div id="sosBoard" data-size="{{ size }}" data-skin="{{ skin }}">
         {% for row in papan %}
           {% with r=forloop.counter0 %}
             <div>
@@ -113,5 +107,53 @@
     </script>
   {% endif %}
 
+<script>
+  const boardEl = document.getElementById("sosBoard");
+  const skinForm = document.getElementById("skinForm");
+  const skinSelect = document.getElementById("skin");
+  const bgInput = document.getElementById("bgInput");
+  const STORAGE_KEY = "custom_bg_data";
+
+  // 1. Terapkan gambar dari sessionStorage jika skin aktif adalah "custom"
+  const savedBg = sessionStorage.getItem(STORAGE_KEY);
+  if (boardEl && boardEl.dataset.skin === "custom" && savedBg) {
+    boardEl.style.backgroundImage = `url('${savedBg}')`;
+    boardEl.style.backgroundSize = "cover";
+    boardEl.style.backgroundPosition = "center";
+  }
+
+  // 2. Saat form Terapkan dikirim
+  skinForm.addEventListener("submit", (e) => {
+    const file = bgInput.files[0];
+
+    if (file) {
+      if (!file.name.toLowerCase().endsWith(".png")) {
+        e.preventDefault();
+        alert("File background harus berformat .png");
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        e.preventDefault();
+        alert("Ukuran PNG maksimal 3 MB untuk mode temporary.");
+        return;
+      }
+
+      e.preventDefault();
+      const reader = new FileReader();
+      reader.onload = () => {
+        sessionStorage.setItem(STORAGE_KEY, reader.result);
+        skinSelect.value = "custom";
+        skinForm.submit();
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    if (skinSelect.value === "custom" && !sessionStorage.getItem(STORAGE_KEY)) {
+      e.preventDefault();
+      alert("Upload file PNG dulu untuk pakai skin Custom");
+    }
+  });
+</script>
 </body>
 </html>

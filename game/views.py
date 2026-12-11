@@ -16,7 +16,6 @@ BOARD_SKINS = [
 VALID_SKINS = {kode for kode, _ in BOARD_SKINS}
 MAX_PNG_BYTES = 5 * 1024 * 1024  # maksimal 5 MB
 
-
 def _parse_size(raw_size, default=3):
     if not raw_size:
         return default
@@ -29,7 +28,6 @@ def _parse_size(raw_size, default=3):
     except ValueError:
         return default
 
-
 def _init_session(request, size=3, difficulty="easy", status="menyetting"):
     board = Board(size=size)
     state = GameState(ukuran_papan=size, status=status)
@@ -41,7 +39,6 @@ def _init_session(request, size=3, difficulty="easy", status="menyetting"):
     request.session.setdefault("skin", "classic")
     print("sedang menyetting game" if status == "menyetting" else status)
 
-
 def _load_game(request):
     if "grid" not in request.session or "state" not in request.session:
         _init_session(request, status="menyetting")
@@ -52,17 +49,14 @@ def _load_game(request):
     state = GameState(**state_data)
     return board, state
 
-
 def _save_game(request, board, state):
     request.session["grid"] = board.grid
     request.session["state"] = state.to_dict()
-
 
 def landing(request):
     request.session.pop("grid", None)
     request.session.pop("state", None)
     return render(request, "landingpage.html")
-
 
 def play_game(request):
     board, state = _load_game(request)
@@ -96,42 +90,12 @@ def set_letter(request):
             request.session["selected_letter"] = letter
     return redirect("play")
 
-
 def customize_board(request):
     if request.method == "POST":
         skin = request.POST.get("skin", "classic")
-        bg_file = request.FILES.get("bg_png")
-
-        if bg_file:
-            if not bg_file.name.lower().endswith(".png"):
-                request.session["popup_msg"] = "File background harus berformat .png"
-                return redirect("play")
-            if bg_file.size > MAX_PNG_BYTES:
-                request.session["popup_msg"] = "Ukuran file PNG maksimal 5 MB"
-                return redirect("play")
-
-            folder = os.path.join(settings.MEDIA_ROOT, "board_bg")
-            os.makedirs(folder, exist_ok=True)
-            filename = f"{uuid.uuid4().hex}.png"
-            filepath = os.path.join(folder, filename)
-
-            with open(filepath, "wb+") as dest:
-                for chunk in bg_file.chunks():
-                    dest.write(chunk)
-
-            request.session["custom_bg_url"] = f"{settings.MEDIA_URL}board_bg/{filename}"
-            request.session["skin"] = "custom"
-            return redirect("play")
-
-        if skin == "custom" and not request.session.get("custom_bg_url"):
-            request.session["popup_msg"] = "Upload file PNG dulu untuk pakai skin Custom"
-            return redirect("play")
-
         if skin in VALID_SKINS:
             request.session["skin"] = skin
-
     return redirect("play")
-
 
 def move(request):
     if request.method == "POST":
@@ -166,7 +130,6 @@ def move(request):
             _save_game(request, board, state)
 
     return redirect("play")
-
 
 def reset(request):
     if request.method == "POST":
