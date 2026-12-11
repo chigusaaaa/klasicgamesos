@@ -44,6 +44,8 @@
 
   {% if status == "menyetting" %}
     <div>Sedang menyetting game</div>
+  {% elif status == "berlangsung" %}
+    <div>Permainan berlangsung</div>
   {% elif status == "selesai" %}
     <div>
       {% if pemenang == "Seri" %}
