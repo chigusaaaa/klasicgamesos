@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from com.cpu_move import pilih_langkah_cpu
+from .cpu_move import pilih_langkah_cpu
 from assets.board import Board
 
 
