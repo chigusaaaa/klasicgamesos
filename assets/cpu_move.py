@@ -18,16 +18,18 @@ def hitung_sos(papan, baris, kolom, emoji):
     if papan[baris][kolom] != " " or emoji not in (S, O):
         return 0
 
+    n = len(papan)  # papan selalu persegi (n x n)
     jumlah_sos = 0
 
+    # Cek batas ditulis langsung (bukan lewat _in_bounds) karena fungsi ini
+    # dipanggil jutaan kali oleh CPU, dan pemanggilan fungsi di Python mahal.
     if emoji == S:
         for dr, dc in Board.UJUNG:
-            r1 = baris + dr
-            c1 = kolom + dc
             r2 = baris + 2 * dr
             c2 = kolom + 2 * dc
-            if _in_bounds(papan, r1, c1) and _in_bounds(papan, r2, c2):
-                if papan[r1][c1] == O and papan[r2][c2] == S:
+            # Cukup cek sel terjauh: kalau sel itu di dalam papan, sel tengahnya pasti juga
+            if 0 <= r2 < n and 0 <= c2 < n:
+                if papan[baris + dr][kolom + dc] == O and papan[r2][c2] == S:
                     jumlah_sos += 1
 
     elif emoji == O:
@@ -36,7 +38,7 @@ def hitung_sos(papan, baris, kolom, emoji):
             c1 = kolom - dc
             r2 = baris + dr
             c2 = kolom + dc
-            if _in_bounds(papan, r1, c1) and _in_bounds(papan, r2, c2):
+            if 0 <= r1 < n and 0 <= c1 < n and 0 <= r2 < n and 0 <= c2 < n:
                 if papan[r1][c1] == S and papan[r2][c2] == S:
                     jumlah_sos += 1
 
@@ -73,15 +75,24 @@ def _jarak_ke_pusat(papan, r, c):
     return abs(r - pusat) + abs(c - pusat)
 
 
-def _hitung_ancaman_lawan_lokal(papan, r, c, emoji):
-    """Menghitung peluang SOS baru untuk lawan akibat menaruh (r, c, emoji)."""
-    sel_terdampak = {
+def _sel_kosong_sekitar(papan, r, c):
+    """Sel kosong dalam jarak 1-2 dari (r, c) di 8 arah.
+
+    Hanya sel-sel ini yang peluang SOS-nya bisa berubah ketika (r, c) diisi,
+    karena pola S-O-S panjangnya 3 sel.
+    """
+    return {
         (r + langkah * dr, c + langkah * dc)
         for dr, dc in Board.UJUNG
         for langkah in (1, 2)
         if _in_bounds(papan, r + langkah * dr, c + langkah * dc)
         and papan[r + langkah * dr][c + langkah * dc] == " "
     }
+
+
+def _hitung_ancaman_lawan_lokal(papan, r, c, emoji):
+    """Menghitung peluang SOS baru untuk lawan akibat menaruh (r, c, emoji)."""
+    sel_terdampak = _sel_kosong_sekitar(papan, r, c)
     if not sel_terdampak:
         return 0, 0
 
@@ -112,15 +123,36 @@ def _simulasi_rantai_sos(papan_awal, batas_langkah=6):
     papan_sim = [baris[:] for baris in papan_awal]
     total_skor = 0
 
+    # Papan dipindai penuh sekali saja di awal: {(r, c, emoji): skor}
+    peluang = {
+        (r, c, emoji): skor
+        for r, c, emoji, skor in _cari_kandidat_sos(papan_sim, _daftar_sel_kosong(papan_sim))
+    }
+
     for _ in range(batas_langkah):
-        sel_kosong = _daftar_sel_kosong(papan_sim)
-        kandidat = _cari_kandidat_sos(papan_sim, sel_kosong)
-        if not kandidat:
+        if not peluang:
             break
 
-        r, c, emoji, skor = max(kandidat, key=lambda item: item[3])
+        # Skor terbesar; kalau seri pilih sel paling atas-kiri lalu huruf S,
+        # sama seperti urutan pindai baris demi baris.
+        (r, c, emoji), skor = max(
+            peluang.items(),
+            key=lambda item: (item[1], -item[0][0], -item[0][1], item[0][2] == S),
+        )
         papan_sim[r][c] = emoji
         total_skor += skor
+
+        # Setelah (r, c) diisi, cukup hitung ulang sel di sekitarnya,
+        # tidak perlu memindai ulang seluruh papan.
+        peluang.pop((r, c, S), None)
+        peluang.pop((r, c, O), None)
+        for nr, nc in _sel_kosong_sekitar(papan_sim, r, c):
+            for e in (S, O):
+                skor_baru = hitung_sos(papan_sim, nr, nc, e)
+                if skor_baru > 0:
+                    peluang[(nr, nc, e)] = skor_baru
+                else:
+                    peluang.pop((nr, nc, e), None)
 
     return total_skor, papan_sim
 
@@ -130,12 +162,13 @@ def _evaluasi_langkah_expert(papan, r, c, emoji):
     skor_cpu_langsung = hitung_sos(papan, r, c, emoji)
 
     if skor_cpu_langsung > 0:
+        # Setiap SOS memberi CPU giliran lagi, jadi semua SOS lanjutan adalah milik CPU.
+        # (Dulu sisa kombo yang terpotong batas_langkah salah dihitung sebagai poin lawan.)
         papan_setelah = [baris[:] for baris in papan]
         papan_setelah[r][c] = emoji
-        kombo_lanjutan, papan_setelah_kombo = _simulasi_rantai_sos(papan_setelah, batas_langkah=5)
+        kombo_lanjutan, _ = _simulasi_rantai_sos(papan_setelah, batas_langkah=5)
         total_cpu = skor_cpu_langsung + kombo_lanjutan
-        balasan_lawan, _ = _simulasi_rantai_sos(papan_setelah_kombo, batas_langkah=6)
-        return (total_cpu - balasan_lawan, total_cpu, -_jarak_ke_pusat(papan, r, c))
+        return (total_cpu, -_jarak_ke_pusat(papan, r, c))
 
     ancaman_maks, total_peluang = _hitung_ancaman_lawan_lokal(papan, r, c, emoji)
     if ancaman_maks == 0:
@@ -231,18 +264,21 @@ def pilih_langkah_cpu_expert(papan):
     return _pilih_terbaik(kandidat)
 
 
+# Dibuat sekali saat modul dimuat, bukan setiap kali CPU melangkah
+PEMETAAN_LEVEL = {
+    "easy": pilih_langkah_cpu_easy,
+    "medium": pilih_langkah_cpu_medium,
+    "hard": pilih_langkah_cpu_hard,
+    "expert": pilih_langkah_cpu_expert,
+}
+
+
 def pilih_langkah_cpu(papan, tingkat="easy"):
     """Memilih langkah CPU sesuai tingkat kesulitan: easy, medium, hard, atau expert."""
     level = str(tingkat).strip().lower()
-    pemetaan_level = {
-        "easy": pilih_langkah_cpu_easy,
-        "medium": pilih_langkah_cpu_medium,
-        "hard": pilih_langkah_cpu_hard,
-        "expert": pilih_langkah_cpu_expert,
-    }
-    if level not in pemetaan_level:
+    if level not in PEMETAAN_LEVEL:
         raise ValueError(
             f"Tingkat kesulitan tidak valid: {tingkat!r}. "
             f"Pilihan: {list(TINGKAT_KESULITAN)}"
         )
-    return pemetaan_level[level](papan)
+    return PEMETAAN_LEVEL[level](papan)
